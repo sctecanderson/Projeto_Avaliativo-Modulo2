@@ -192,7 +192,7 @@ const estilos = StyleSheet.create({
     flexGrow: 1,
     padding: espaco.medio,
     paddingTop: espaco.pequeno,
-    paddingBottom: 96,
+    paddingBottom: 120,
   },
   separador: {
     height: espaco.pequeno + 4,
