@@ -2,16 +2,20 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import RedirecionarAposLogin from "../components/RedirecionarAposLogin";
+import RedirecionarBoasVindas from "../components/RedirecionarBoasVindas";
 import { AuthProvider, useAuth } from "../contexts/AuthContext";
+import { BoasVindasProvider, useBoasVindas } from "../contexts/BoasVindasContext";
 import { ItensProvider } from "../contexts/ItensContext";
 import { cores } from "../theme/tema";
 
 function Rotas() {
   const { usuario } = useAuth();
+  const { jaViu } = useBoasVindas();
 
   return (
     <>
       <RedirecionarAposLogin />
+      <RedirecionarBoasVindas />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: cores.primaria },
@@ -21,6 +25,13 @@ function Rotas() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="item/[id]" options={{ title: "Detalhe" }} />
+
+        <Stack.Protected guard={!jaViu}>
+          <Stack.Screen
+            name="boas-vindas"
+            options={{ headerShown: false, gestureEnabled: false, animation: "fade" }}
+          />
+        </Stack.Protected>
 
         <Stack.Protected guard={!usuario}>
           <Stack.Screen
@@ -44,11 +55,13 @@ export default function LayoutRaiz() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <AuthProvider>
-        <ItensProvider>
-          <Rotas />
-        </ItensProvider>
-      </AuthProvider>
+      <BoasVindasProvider>
+        <AuthProvider>
+          <ItensProvider>
+            <Rotas />
+          </ItensProvider>
+        </AuthProvider>
+      </BoasVindasProvider>
     </SafeAreaProvider>
   );
 }

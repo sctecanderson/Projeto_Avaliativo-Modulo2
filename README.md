@@ -34,6 +34,8 @@ Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
 - **Meus anúncios** na aba Perfil.
 - **Só quem publicou** pode marcar o anúncio como resolvido ou apagá-lo.
 - **Modo offline:** sem internet, o mural mostra a última lista salva no aparelho, com um aviso.
+- **Apresentação de boas-vindas** na primeira vez que o app abre: slides em tela cheia com animação, botão "Pular" e "Começar". Dá para rever pelo Perfil, em "Rever apresentação".
+- **Banners no topo do Mural**, que passam sozinhos e podem ser arrastados: movimento do bairro (itens abertos), quantos itens já voltaram pra casa, uma dica de segurança e um convite para publicar. Os números vêm dos dados reais da API.
 - **Detalhes de experiência:** animação ao marcar como resolvido ("Voltou pra casa!") com vibração, vibração ao publicar, e um contador no Perfil de quantas pessoas você já ajudou a reencontrar o que perderam.
 
 ## Identidade visual
@@ -111,7 +113,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **39 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil e os componentes `Chip` e `BotaoAcao`.
+São **45 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao` e `CarrosselDestaques`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -166,7 +168,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs` e `feature/identidade-visual`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual` e `feature/experiencia-inicial`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 

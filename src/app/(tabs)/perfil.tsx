@@ -5,6 +5,7 @@ import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-nativ
 import BotaoAcao from "../../components/BotaoAcao";
 import CartaoItem from "../../components/CartaoItem";
 import { useAuth } from "../../contexts/AuthContext";
+import { useBoasVindas } from "../../contexts/BoasVindasContext";
 import { useItens } from "../../contexts/ItensContext";
 import { cores, espaco, raio } from "../../theme/tema";
 import { contarResolvidos, mensagemDeAjuda } from "../../utils/estatisticas";
@@ -14,6 +15,7 @@ export default function Perfil() {
   const router = useRouter();
   const { usuario, carregandoSessao, sair, definirDestinoAposLogin } = useAuth();
   const { itens } = useItens();
+  const { rever } = useBoasVindas();
 
   const meusAnuncios = useMemo(
     () => (usuario ? ordenarItens(itensDoUsuario(itens, usuario.id)) : []),
@@ -45,6 +47,12 @@ export default function Perfil() {
             definirDestinoAposLogin(null);
             router.push("/login");
           }}
+        />
+        <BotaoAcao
+          texto="Rever apresentação"
+          icone="play-circle-outline"
+          variante="contorno"
+          onPress={rever}
         />
       </View>
     );
@@ -87,6 +95,12 @@ export default function Perfil() {
       }
       ListFooterComponent={
         <View style={estilos.rodape}>
+          <BotaoAcao
+            texto="Rever apresentação"
+            icone="play-circle-outline"
+            variante="contorno"
+            onPress={rever}
+          />
           <BotaoAcao
             texto="Sair"
             icone="log-out-outline"
@@ -175,6 +189,7 @@ const estilos = StyleSheet.create({
     height: espaco.pequeno + 4,
   },
   rodape: {
+    gap: espaco.pequeno + 4,
     marginTop: espaco.grande,
   },
 });
