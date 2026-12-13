@@ -51,7 +51,7 @@ Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
 
 ## Como executar
 
-Pré-requisitos: Node.js 20 ou superior, Git, o app **Expo Go** no celular Android e o computador e o celular **na mesma rede Wi-Fi**.
+Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular Android e o computador e o celular **na mesma rede Wi-Fi**.
 
 1. Clone o repositório e instale as dependências:
 
