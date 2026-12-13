@@ -17,6 +17,7 @@ import { useItens } from "../../contexts/ItensContext";
 import EsqueletoMural from "../../components/EsqueletoMural";
 import ToqueAnimado from "../../components/ToqueAnimado";
 import { useAuth } from "../../contexts/AuthContext";
+import { abrirWhatsApp } from "../../services/contato";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
 import { cores, espaco, raio, sombra, tipografia } from "../../theme/tema";
 import type { Item } from "../../types";
@@ -132,7 +133,12 @@ export default function Mural() {
         data={itensVisiveis}
         keyExtractor={(item) => item.id}
         renderItem={({ item, index }) => (
-          <CartaoItem item={item} posicao={index} aoPressionar={abrirDetalhe} />
+          <CartaoItem
+            item={item}
+            posicao={index}
+            aoPressionar={abrirDetalhe}
+            aoContatar={abrirWhatsApp}
+          />
         )}
         contentContainerStyle={estilos.lista}
         ListHeaderComponent={
