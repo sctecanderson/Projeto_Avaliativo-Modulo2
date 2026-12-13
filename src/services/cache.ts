@@ -7,7 +7,7 @@ let bancoAberto: Promise<SQLite.SQLiteDatabase> | null = null;
 function abrirBanco() {
   if (!bancoAberto) {
     bancoAberto = (async () => {
-      const banco = await SQLite.openDatabaseAsync("voltapramim.db");
+      const banco = await SQLite.openDatabaseAsync("bruscando.db");
       await banco.execAsync(
         "CREATE TABLE IF NOT EXISTS itens (id TEXT PRIMARY KEY NOT NULL, dados TEXT NOT NULL);",
       );

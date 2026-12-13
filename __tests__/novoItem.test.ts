@@ -13,7 +13,7 @@ const formulario: FormularioItem = {
 const ana: Usuario = {
   id: "1",
   nome: "Ana",
-  email: "ana@voltapramim.app",
+  email: "ana@bruscando.app",
   whatsapp: "47999990001",
 };
 

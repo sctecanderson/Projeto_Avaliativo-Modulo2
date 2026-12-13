@@ -95,21 +95,21 @@
     {
       "id": "1",
       "nome": "Ana",
-      "email": "ana@voltapramim.app",
+      "email": "ana@bruscando.app",
       "senha": "123456",
       "whatsapp": "47999990001"
     },
     {
       "id": "2",
       "nome": "Bruno",
-      "email": "bruno@voltapramim.app",
+      "email": "bruno@bruscando.app",
       "senha": "123456",
       "whatsapp": "47999990002"
     },
     {
       "id": "3",
       "nome": "Carla",
-      "email": "carla@voltapramim.app",
+      "email": "carla@bruscando.app",
       "senha": "123456",
       "whatsapp": "47999990003"
     }

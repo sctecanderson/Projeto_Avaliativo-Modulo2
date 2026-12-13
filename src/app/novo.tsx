@@ -20,6 +20,7 @@ import { useItens } from "../contexts/ItensContext";
 import { useLocalizacao } from "../hooks/useLocalizacao";
 import { FormularioItem, itemSchema } from "../schemas/item";
 import { criarItem } from "../services/itens";
+import { vibrarSucesso } from "../services/vibracao";
 import { cores, espaco, raio } from "../theme/tema";
 import { CATEGORIAS } from "../types";
 import { montarNovoItem } from "../utils/novoItem";
@@ -58,6 +59,7 @@ export default function Novo() {
 
     try {
       await criarItem(montarNovoItem(formulario, usuario, foto, coordenada));
+      vibrarSucesso();
       await recarregar();
       router.back();
     } catch {
