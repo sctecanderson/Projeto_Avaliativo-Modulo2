@@ -1,7 +1,7 @@
-import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef, useState } from "react";
 import {
+  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
@@ -29,30 +29,22 @@ const ESTILO_DO_BANNER: Record<
     fundo: string;
     degrade: readonly [string, string];
     texto: string;
-    iconeFundo: string;
-    iconeCor: string;
   }
 > = {
   verde: {
     fundo: cores.primaria,
     degrade: [cores.primaria, cores.primariaEscura],
     texto: cores.textoSobrePrimaria,
-    iconeFundo: cores.destaque,
-    iconeCor: cores.textoSobreDestaque,
   },
   amarelo: {
     fundo: cores.destaque,
     degrade: [cores.destaque, "#F0C800"],
     texto: cores.textoSobreDestaque,
-    iconeFundo: cores.primaria,
-    iconeCor: cores.destaque,
   },
   escuro: {
     fundo: cores.primariaEscura,
     degrade: ["#00502A", "#00210B"],
     texto: cores.textoSobrePrimaria,
-    iconeFundo: cores.prata,
-    iconeCor: cores.primariaEscura,
   },
 };
 
@@ -123,15 +115,12 @@ export default function CarrosselDestaques({
               end={{ x: 1, y: 1 }}
               style={[estilos.banner, { width: larguraDoBanner }]}
             >
-              <Ionicons
-                name={destaque.icone}
-                size={120}
-                color={visual.texto}
-                style={estilos.marcaDagua}
+              <Image
+                source={destaque.imagem}
+                style={estilos.ilustracao}
+                resizeMode="contain"
+                accessibilityIgnoresInvertColors
               />
-              <View style={[estilos.icone, { backgroundColor: visual.iconeFundo }]}>
-                <Ionicons name={destaque.icone} size={26} color={visual.iconeCor} />
-              </View>
               <View style={estilos.conteudo}>
                 <Text style={[estilos.titulo, { color: visual.texto }]}>
                   {destaque.titulo}
@@ -169,7 +158,6 @@ export default function CarrosselDestaques({
 const estilos = StyleSheet.create({
   area: {
     gap: espaco.pequeno,
-    paddingTop: espaco.medio,
   },
   faixa: {
     gap: ESPACO_ENTRE_BANNERS,
@@ -180,25 +168,20 @@ const estilos = StyleSheet.create({
     gap: espaco.medio,
     padding: espaco.medio,
     borderRadius: raio.grande,
-    minHeight: 124,
+    minHeight: 150,
     overflow: "hidden",
     ...sombra.suave,
   },
-  marcaDagua: {
+  ilustracao: {
     position: "absolute",
-    right: -18,
-    bottom: -26,
-    opacity: 0.1,
-  },
-  icone: {
-    alignItems: "center",
-    justifyContent: "center",
-    width: 48,
-    height: 48,
-    borderRadius: raio.pilula,
+    right: -10,
+    bottom: -8,
+    width: 150,
+    height: 150,
   },
   conteudo: {
     flex: 1,
+    paddingRight: 118,
     gap: 4,
     justifyContent: "center",
   },
