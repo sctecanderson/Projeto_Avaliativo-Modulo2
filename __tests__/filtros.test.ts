@@ -1,5 +1,5 @@
 import type { Item } from "../src/types";
-import { filtrarItens, ordenarItens } from "../src/utils/filtros";
+import { filtrarItens, itensDoUsuario, ordenarItens } from "../src/utils/filtros";
 
 function criarItem(dados: Partial<Item>): Item {
   return {
@@ -58,5 +58,18 @@ describe("ordenarItens", () => {
       "velho",
       "resolvido",
     ]);
+  });
+});
+
+describe("itensDoUsuario", () => {
+  test("devolve só os itens publicados pelo usuário", () => {
+    const itens = [
+      criarItem({ id: "1", usuarioId: "1" }),
+      criarItem({ id: "2", usuarioId: "2" }),
+      criarItem({ id: "3", usuarioId: "1" }),
+    ];
+
+    expect(itensDoUsuario(itens, "1").map((item) => item.id)).toEqual(["1", "3"]);
+    expect(itensDoUsuario(itens, "9")).toEqual([]);
   });
 });
