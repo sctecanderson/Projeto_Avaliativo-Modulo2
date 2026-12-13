@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -14,11 +15,14 @@ import {
 import MapView, { Marker } from "react-native-maps";
 import BotaoAcao from "../../components/BotaoAcao";
 import Selo from "../../components/Selo";
+import { useAuth } from "../../contexts/AuthContext";
 import { useItens } from "../../contexts/ItensContext";
+import { apagarItem, marcarComoResolvido } from "../../services/itens";
 import { cores, espaco, raio } from "../../theme/tema";
 import type { Item } from "../../types";
 import { ICONE_DA_CATEGORIA } from "../../utils/categorias";
 import { formatarData } from "../../utils/datas";
+import { ehDono } from "../../utils/permissoes";
 import {
   montarLinkWhatsApp,
   montarTextoParaCompartilhar,
@@ -45,8 +49,44 @@ async function compartilhar(item: Item) {
 
 export default function Detalhe() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { itens, carregando } = useItens();
+  const router = useRouter();
+  const { usuario } = useAuth();
+  const { itens, carregando, recarregar } = useItens();
+  const [processando, setProcessando] = useState(false);
   const item = itens.find((candidato) => candidato.id === id);
+
+  async function resolver(alvo: Item) {
+    setProcessando(true);
+
+    try {
+      await marcarComoResolvido(alvo.id);
+      await recarregar();
+    } catch {
+      Alert.alert("Resolver", "Não foi possível marcar como resolvido. Tente de novo.");
+    } finally {
+      setProcessando(false);
+    }
+  }
+
+  async function apagar(alvo: Item) {
+    setProcessando(true);
+
+    try {
+      await apagarItem(alvo.id);
+      router.back();
+      recarregar();
+    } catch {
+      Alert.alert("Apagar", "Não foi possível apagar o anúncio. Tente de novo.");
+      setProcessando(false);
+    }
+  }
+
+  function confirmarExclusao(alvo: Item) {
+    Alert.alert("Apagar anúncio", "Tem certeza? Essa ação não pode ser desfeita.", [
+      { text: "Cancelar", style: "cancel" },
+      { text: "Apagar", style: "destructive", onPress: () => apagar(alvo) },
+    ]);
+  }
 
   if (!item && carregando) {
     return (
@@ -130,13 +170,37 @@ export default function Detalhe() {
       )}
 
       <View style={estilos.acoes}>
-        {!resolvido && (
-          <BotaoAcao
-            texto={textoDoBotaoWhatsApp(item)}
-            icone="logo-whatsapp"
-            cor={cores.achado}
-            onPress={() => abrirWhatsApp(item)}
-          />
+        {ehDono(usuario, item) ? (
+          processando ? (
+            <ActivityIndicator size="large" color={cores.primaria} />
+          ) : (
+            <>
+              {!resolvido && (
+                <BotaoAcao
+                  texto="Marcar como resolvido"
+                  icone="checkmark-done-outline"
+                  cor={cores.achado}
+                  onPress={() => resolver(item)}
+                />
+              )}
+              <BotaoAcao
+                texto="Apagar anúncio"
+                icone="trash-outline"
+                variante="contorno"
+                cor={cores.erro}
+                onPress={() => confirmarExclusao(item)}
+              />
+            </>
+          )
+        ) : (
+          !resolvido && (
+            <BotaoAcao
+              texto={textoDoBotaoWhatsApp(item)}
+              icone="logo-whatsapp"
+              cor={cores.achado}
+              onPress={() => abrirWhatsApp(item)}
+            />
+          )
         )}
         <BotaoAcao
           texto="Compartilhar"
