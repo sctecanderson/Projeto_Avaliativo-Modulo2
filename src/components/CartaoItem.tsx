@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useRef } from "react";
 import { Animated, Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { cores, espaco, raio } from "../theme/tema";
+import Selo from "./Selo";
 import type { Item } from "../types";
 import { ICONE_DA_CATEGORIA } from "../utils/categorias";
 
@@ -61,16 +62,11 @@ export default function CartaoItem({
 
         <View style={estilos.conteudo}>
           <View style={estilos.linhaDosSelos}>
-            <View style={[estilos.selo, { backgroundColor: corDoTipo }]}>
-              <Text style={estilos.textoDoSelo}>
-                {item.tipo === "achado" ? "ACHADO" : "PERDIDO"}
-              </Text>
-            </View>
-            {resolvido && (
-              <View style={[estilos.selo, { backgroundColor: cores.resolvido }]}>
-                <Text style={estilos.textoDoSelo}>RESOLVIDO</Text>
-              </View>
-            )}
+            <Selo
+              texto={item.tipo === "achado" ? "ACHADO" : "PERDIDO"}
+              cor={corDoTipo}
+            />
+            {resolvido && <Selo texto="RESOLVIDO" cor={cores.resolvido} />}
           </View>
 
           <Text style={estilos.titulo} numberOfLines={2}>
@@ -119,18 +115,6 @@ const estilos = StyleSheet.create({
   linhaDosSelos: {
     flexDirection: "row",
     gap: 6,
-  },
-  selo: {
-    alignSelf: "flex-start",
-    paddingVertical: 2,
-    paddingHorizontal: 8,
-    borderRadius: raio.pilula,
-  },
-  textoDoSelo: {
-    color: cores.textoSobrePrimaria,
-    fontSize: 11,
-    fontWeight: "800",
-    letterSpacing: 0.5,
   },
   titulo: {
     color: cores.texto,

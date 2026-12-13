@@ -17,6 +17,7 @@ export default function LayoutRaiz() {
           }}
         >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="item/[id]" options={{ title: "Detalhe" }} />
         </Stack>
       </ItensProvider>
     </SafeAreaProvider>
