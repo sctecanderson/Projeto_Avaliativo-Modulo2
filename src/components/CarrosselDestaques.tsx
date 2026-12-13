@@ -47,7 +47,8 @@ const ESTILO_DO_BANNER: Record<
 };
 
 // Banners que passam sozinhos a cada poucos segundos e também podem ser
-// arrastados com o dedo.
+// arrastados com o dedo. Ele já fica dentro de um contêiner com margem de
+// espaco.medio dos dois lados (a lista do Mural), então não repete a margem.
 export default function CarrosselDestaques({
   destaques,
   aoPublicar,
@@ -156,7 +157,6 @@ const estilos = StyleSheet.create({
   },
   faixa: {
     gap: ESPACO_ENTRE_BANNERS,
-    paddingHorizontal: espaco.medio,
   },
   banner: {
     flexDirection: "row",
@@ -175,6 +175,7 @@ const estilos = StyleSheet.create({
   conteudo: {
     flex: 1,
     gap: 4,
+    justifyContent: "center",
   },
   titulo: {
     fontSize: 17,
