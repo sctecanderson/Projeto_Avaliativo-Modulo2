@@ -42,10 +42,10 @@ export default function Login() {
       keyboardShouldPersistTaps="handled"
     >
       <View style={estilos.cabecalho}>
-        <Ionicons name="lock-closed-outline" size={40} color={cores.primaria} />
-        <Text style={estilos.titulo}>Entrar</Text>
+        <Ionicons name="location" size={48} color={cores.primaria} />
+        <Text style={estilos.titulo}>Bruscando</Text>
         <Text style={estilos.subtitulo}>
-          Entre para publicar achados e perdidos do seu bairro.
+          Perdeu? Bruscando, volta pra você.{"\n"}Entre para publicar achados e perdidos do seu bairro.
         </Text>
       </View>
 
