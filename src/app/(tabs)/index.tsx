@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import {
   FlatList,
+  Image,
   Pressable,
   RefreshControl,
   StyleSheet,
@@ -156,7 +157,12 @@ export default function Mural() {
         }
         ListEmptyComponent={
           <View style={estilos.vazio}>
-            <Ionicons name="file-tray-outline" size={48} color={cores.textoSuave} />
+            <Image
+              source={require("../../../assets/ilustracoes/slide-1.png")}
+              style={estilos.ilustracaoVazia}
+              resizeMode="contain"
+              accessibilityIgnoresInvertColors
+            />
             <Text style={estilos.textoSuave}>
               {itens.length === 0
                 ? "Nada por aqui ainda. Que tal publicar o primeiro?"
@@ -226,6 +232,10 @@ const estilos = StyleSheet.create({
   },
   separador: {
     height: espaco.pequeno + 4,
+  },
+  ilustracaoVazia: {
+    width: 200,
+    height: 200,
   },
   vazio: {
     alignItems: "center",
