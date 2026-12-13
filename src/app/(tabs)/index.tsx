@@ -49,7 +49,7 @@ export default function Mural() {
     return (
       <View style={estilos.centro}>
         <ActivityIndicator size="large" color={cores.primaria} />
-        <Text style={estilos.textoSuave}>Carregando o mural...</Text>
+        <Text style={estilos.textoSuave}>Bruscando o mural...</Text>
       </View>
     );
   }
@@ -137,15 +137,15 @@ export default function Mural() {
             <Ionicons name="file-tray-outline" size={48} color={cores.textoSuave} />
             <Text style={estilos.textoSuave}>
               {itens.length === 0
-                ? "Nenhum item publicado ainda."
-                : "Nenhum item encontrado para essa busca."}
+                ? "Nada por aqui ainda. Que tal publicar o primeiro?"
+                : "Nada encontrado. Tente outra palavra ou outro filtro."}
             </Text>
           </View>
         }
       />
 
       <View style={estilos.botaoFlutuante}>
-        <BotaoAcao texto="+ Publicar" onPress={irParaPublicar} />
+        <BotaoAcao texto="+ Publicar" variante="destaque" onPress={irParaPublicar} />
       </View>
     </View>
   );
