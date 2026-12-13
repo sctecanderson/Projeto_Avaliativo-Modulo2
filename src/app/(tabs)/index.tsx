@@ -11,9 +11,11 @@ import {
   TextInput,
   View,
 } from "react-native";
+import BotaoAcao from "../../components/BotaoAcao";
 import CartaoItem from "../../components/CartaoItem";
 import Chip from "../../components/Chip";
 import { useItens } from "../../contexts/ItensContext";
+import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
 import { cores, espaco, raio } from "../../theme/tema";
 import type { Item } from "../../types";
 import { filtrarItens, FiltroTipo, ordenarItens } from "../../utils/filtros";
@@ -26,6 +28,7 @@ const FILTROS: { valor: FiltroTipo; texto: string }[] = [
 
 export default function Mural() {
   const router = useRouter();
+  const irParaPublicar = useIrParaPublicar();
   const { itens, carregando, erro, offline, recarregar } = useItens();
   const [filtro, setFiltro] = useState<FiltroTipo>("todos");
   const [busca, setBusca] = useState("");
@@ -140,6 +143,10 @@ export default function Mural() {
           </View>
         }
       />
+
+      <View style={estilos.botaoFlutuante}>
+        <BotaoAcao texto="+ Publicar" onPress={irParaPublicar} />
+      </View>
     </View>
   );
 }
@@ -185,6 +192,7 @@ const estilos = StyleSheet.create({
     flexGrow: 1,
     padding: espaco.medio,
     paddingTop: espaco.pequeno,
+    paddingBottom: 96,
   },
   separador: {
     height: espaco.pequeno + 4,
@@ -193,6 +201,12 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     gap: espaco.medio,
     paddingTop: espaco.grande * 2,
+  },
+  botaoFlutuante: {
+    position: "absolute",
+    right: espaco.medio,
+    bottom: espaco.medio,
+    elevation: 4,
   },
   avisoOffline: {
     flexDirection: "row",

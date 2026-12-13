@@ -45,3 +45,7 @@ export function ordenarItens(itens: Item[]): Item[] {
     return new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime();
   });
 }
+
+export function itensDoUsuario(itens: Item[], usuarioId: string): Item[] {
+  return itens.filter((item) => item.usuarioId === usuarioId);
+}
