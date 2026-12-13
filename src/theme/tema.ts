@@ -27,5 +27,3 @@ export const raio = {
   medio: 14,
   pilula: 999,
 } as const;
-
-export const tema = { cores, espaco, raio };
