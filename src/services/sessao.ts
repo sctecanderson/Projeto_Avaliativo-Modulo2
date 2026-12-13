@@ -1,7 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 import type { Usuario } from "../types";
 
-const CHAVE_DA_SESSAO = "voltapramim_sessao";
+const CHAVE_DA_SESSAO = "bruscando_sessao";
 
 export async function guardarSessao(usuario: Usuario) {
   await SecureStore.setItemAsync(CHAVE_DA_SESSAO, JSON.stringify(usuario));

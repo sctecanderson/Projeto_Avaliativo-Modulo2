@@ -15,10 +15,10 @@ export function limparTelefone(telefone: string): string {
 
 export function montarMensagemWhatsApp(item: Item): string {
   if (item.tipo === "achado") {
-    return `Oi, ${item.nomeContato}! Vi no VoltaPraMim que você encontrou "${item.titulo}". Acho que é meu!`;
+    return `Oi, ${item.nomeContato}! Vi no Bruscando que você encontrou "${item.titulo}". Acho que é meu!`;
   }
 
-  return `Oi, ${item.nomeContato}! Vi no VoltaPraMim que você perdeu "${item.titulo}". Acho que eu achei!`;
+  return `Oi, ${item.nomeContato}! Vi no Bruscando que você perdeu "${item.titulo}". Acho que eu achei!`;
 }
 
 export function montarLinkWhatsApp(item: Item): string {
@@ -32,5 +32,5 @@ export function textoDoBotaoWhatsApp(item: Item): string {
 
 export function montarTextoParaCompartilhar(item: Item): string {
   const situacao = item.tipo === "achado" ? "ACHADO" : "PERDIDO";
-  return `${situacao} em Brusque: ${item.titulo} (${item.local}). Veja no VoltaPraMim!`;
+  return `${situacao} em Brusque: ${item.titulo} (${item.local}). Veja no Bruscando!`;
 }

@@ -14,10 +14,12 @@ import {
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import BotaoAcao from "../../components/BotaoAcao";
+import Celebracao from "../../components/Celebracao";
 import Selo from "../../components/Selo";
 import { useAuth } from "../../contexts/AuthContext";
 import { useItens } from "../../contexts/ItensContext";
 import { apagarItem, marcarComoResolvido } from "../../services/itens";
+import { vibrarSucesso } from "../../services/vibracao";
 import { cores, espaco, raio } from "../../theme/tema";
 import type { Item } from "../../types";
 import { ICONE_DA_CATEGORIA } from "../../utils/categorias";
@@ -53,6 +55,7 @@ export default function Detalhe() {
   const { usuario } = useAuth();
   const { itens, carregando, recarregar } = useItens();
   const [processando, setProcessando] = useState(false);
+  const [celebrando, setCelebrando] = useState(false);
   const item = itens.find((candidato) => candidato.id === id);
 
   async function resolver(alvo: Item) {
@@ -60,6 +63,8 @@ export default function Detalhe() {
 
     try {
       await marcarComoResolvido(alvo.id);
+      setCelebrando(true);
+      vibrarSucesso();
       await recarregar();
     } catch {
       Alert.alert("Resolver", "Não foi possível marcar como resolvido. Tente de novo.");
@@ -112,6 +117,7 @@ export default function Detalhe() {
   const corDoTipo = item.tipo === "achado" ? cores.achado : cores.perdido;
 
   return (
+    <View style={estilos.raiz}>
     <ScrollView style={estilos.tela} contentContainerStyle={estilos.conteudo}>
       {item.foto ? (
         <Image source={{ uri: item.foto }} style={estilos.foto} />
@@ -210,6 +216,8 @@ export default function Detalhe() {
         />
       </View>
     </ScrollView>
+    <Celebracao visivel={celebrando} aoTerminar={() => setCelebrando(false)} />
+    </View>
   );
 }
 
@@ -228,6 +236,9 @@ function Informacao({ icone, texto }: InformacaoProps) {
 }
 
 const estilos = StyleSheet.create({
+  raiz: {
+    flex: 1,
+  },
   tela: {
     flex: 1,
     backgroundColor: cores.fundo,

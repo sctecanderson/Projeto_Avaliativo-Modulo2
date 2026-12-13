@@ -8,7 +8,7 @@ type BotaoAcaoProps = {
   texto: string;
   onPress: () => void;
   icone?: NomeIcone;
-  variante?: "principal" | "contorno";
+  variante?: "principal" | "contorno" | "destaque";
   cor?: string;
 };
 
@@ -20,7 +20,13 @@ export default function BotaoAcao({
   cor = cores.primaria,
 }: BotaoAcaoProps) {
   const contorno = variante === "contorno";
-  const corDoTexto = contorno ? cor : cores.textoSobrePrimaria;
+  const destaque = variante === "destaque";
+  const corDoTexto = contorno
+    ? cor
+    : destaque
+      ? cores.textoSobreDestaque
+      : cores.textoSobrePrimaria;
+  const corDoFundo = destaque ? cores.destaque : cor;
 
   return (
     <Pressable
@@ -31,7 +37,7 @@ export default function BotaoAcao({
         estilos.botao,
         contorno
           ? { borderColor: cor, backgroundColor: cores.superficie }
-          : { borderColor: cor, backgroundColor: cor },
+          : { borderColor: corDoFundo, backgroundColor: corDoFundo },
         pressed && estilos.pressionado,
       ]}
     >

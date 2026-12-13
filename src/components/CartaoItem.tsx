@@ -46,7 +46,11 @@ export default function CartaoItem({
         onPress={() => aoPressionar(item)}
         accessibilityRole="button"
         accessibilityLabel={`${item.tipo}: ${item.titulo}, em ${item.local}`}
-        style={[estilos.cartao, resolvido && estilos.cartaoResolvido]}
+        style={[
+          estilos.cartao,
+          { borderLeftColor: corDoTipo },
+          resolvido && estilos.cartaoResolvido,
+        ]}
       >
         {item.foto ? (
           <Image source={{ uri: item.foto }} style={estilos.foto} />
@@ -92,6 +96,7 @@ const estilos = StyleSheet.create({
     borderRadius: raio.medio,
     borderWidth: 1,
     borderColor: cores.borda,
+    borderLeftWidth: 6,
     backgroundColor: cores.superficie,
   },
   cartaoResolvido: {

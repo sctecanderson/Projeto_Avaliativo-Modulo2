@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "VoltaPraMim",
-    "slug": "voltapramim",
-    "scheme": "voltapramim",
+    "name": "Bruscando",
+    "slug": "bruscando",
+    "scheme": "bruscando",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,10 +11,10 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.anderson.voltapramim",
+      "package": "com.anderson.bruscando",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#006C30",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -32,16 +32,24 @@
     "plugins": [
       "expo-router",
       [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#006C30",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      [
         "expo-camera",
         {
-          "cameraPermission": "O VoltaPraMim usa a câmera para tirar a foto do objeto que você achou ou perdeu.",
+          "cameraPermission": "O Bruscando usa a câmera para tirar a foto do objeto que você achou ou perdeu.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "O VoltaPraMim usa sua localização para marcar onde o objeto foi achado ou perdido."
+          "locationWhenInUsePermission": "O Bruscando usa sua localização para marcar onde o objeto foi achado ou perdido."
         }
       ],
       "expo-sqlite",

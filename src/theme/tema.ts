@@ -1,19 +1,22 @@
 // Todas as cores, espaçamentos e raios do app ficam aqui.
-// Paleta provisória: trocar pelas cores oficiais de Brusque quando forem confirmadas.
+// Paleta tirada do brasão de Brusque: verde do escudo, amarelo da coroa,
+// vermelho da fita e prata da faixa.
 export const cores = {
-  primaria: "#1F5FA8",
-  primariaEscura: "#143F73",
-  destaque: "#F2B705",
-  fundo: "#F4F7FB",
+  primaria: "#006C30",
+  primariaEscura: "#004818",
+  destaque: "#FCE400",
+  textoSobreDestaque: "#00330F",
+  fundo: "#F2F6F1",
   superficie: "#FFFFFF",
-  borda: "#DCE3EC",
-  texto: "#1B2430",
-  textoSuave: "#5B6776",
+  borda: "#D9E0D6",
+  prata: "#D8D8D8",
+  texto: "#14231A",
+  textoSuave: "#4F5D54",
   textoSobrePrimaria: "#FFFFFF",
-  perdido: "#D64545",
-  achado: "#1E8E5A",
-  resolvido: "#8A94A3",
-  erro: "#B3261E",
+  perdido: "#C0000C",
+  achado: "#187A38",
+  resolvido: "#7C867F",
+  erro: "#B3000B",
 } as const;
 
 export const espaco = {

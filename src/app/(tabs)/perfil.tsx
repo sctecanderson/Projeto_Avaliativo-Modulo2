@@ -7,6 +7,7 @@ import CartaoItem from "../../components/CartaoItem";
 import { useAuth } from "../../contexts/AuthContext";
 import { useItens } from "../../contexts/ItensContext";
 import { cores, espaco, raio } from "../../theme/tema";
+import { contarResolvidos, mensagemDeAjuda } from "../../utils/estatisticas";
 import { itensDoUsuario, ordenarItens } from "../../utils/filtros";
 
 export default function Perfil() {
@@ -18,6 +19,8 @@ export default function Perfil() {
     () => (usuario ? ordenarItens(itensDoUsuario(itens, usuario.id)) : []),
     [itens, usuario],
   );
+
+  const resolvidos = usuario ? contarResolvidos(itens, usuario.id) : 0;
 
   if (carregandoSessao) {
     return (
@@ -31,9 +34,9 @@ export default function Perfil() {
     return (
       <View style={estilos.centro}>
         <Ionicons name="person-circle-outline" size={80} color={cores.primaria} />
-        <Text style={estilos.titulo}>Entre no VoltaPraMim</Text>
+        <Text style={estilos.titulo}>Entre no Bruscando</Text>
         <Text style={estilos.textoSuave}>
-          Faça login para publicar itens e acompanhar os seus anúncios.
+          Perdeu? Bruscando, volta pra você. Entre para publicar itens e acompanhar os seus anúncios.
         </Text>
         <BotaoAcao
           texto="Entrar"
@@ -70,12 +73,16 @@ export default function Perfil() {
               <Text style={estilos.email}>{usuario.email}</Text>
             </View>
           </View>
+          <View style={estilos.cartaoDeAjuda}>
+            <Ionicons name="heart" size={24} color={cores.perdido} />
+            <Text style={estilos.textoDeAjuda}>{mensagemDeAjuda(resolvidos)}</Text>
+          </View>
           <Text style={estilos.subtitulo}>Meus anúncios</Text>
         </View>
       }
       ListEmptyComponent={
         <Text style={[estilos.textoSuave, estilos.semAnuncios]}>
-          Você ainda não publicou nenhum item.
+          Nada publicado ainda. Achou ou perdeu algo? Toque em "+ Publicar" no Mural.
         </Text>
       }
       ListFooterComponent={
@@ -147,6 +154,19 @@ const estilos = StyleSheet.create({
   },
   email: {
     color: cores.textoSuave,
+  },
+  cartaoDeAjuda: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: espaco.pequeno + 4,
+    padding: espaco.medio,
+    borderRadius: raio.medio,
+    backgroundColor: cores.destaque,
+  },
+  textoDeAjuda: {
+    flex: 1,
+    color: cores.textoSobreDestaque,
+    fontWeight: "700",
   },
   semAnuncios: {
     paddingVertical: espaco.grande,

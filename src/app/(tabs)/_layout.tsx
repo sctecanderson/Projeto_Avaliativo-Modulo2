@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import type { ColorValue } from "react-native";
+import MarcaBruscando from "../../components/MarcaBruscando";
 import { cores } from "../../theme/tema";
 
 type NomeIcone = keyof typeof Ionicons.glyphMap;
@@ -34,6 +35,7 @@ export default function LayoutDasAbas() {
         name="index"
         options={{
           title: "Mural",
+          headerTitle: () => <MarcaBruscando />,
           tabBarIcon: icone("search-outline", "search"),
         }}
       />
