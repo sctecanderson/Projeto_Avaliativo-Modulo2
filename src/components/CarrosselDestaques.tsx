@@ -1,0 +1,206 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useRef, useState } from "react";
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollView,
+  ScrollViewInstance,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import { cores, espaco, raio } from "../theme/tema";
+import type { CorDoDestaque, Destaque } from "../utils/destaques";
+import BotaoAcao from "./BotaoAcao";
+
+type CarrosselDestaquesProps = {
+  destaques: Destaque[];
+  aoPublicar: () => void;
+};
+
+const INTERVALO_MS = 5000;
+const ESPACO_ENTRE_BANNERS = espaco.pequeno + 4;
+
+const ESTILO_DO_BANNER: Record<
+  CorDoDestaque,
+  { fundo: string; texto: string; iconeFundo: string; iconeCor: string }
+> = {
+  verde: {
+    fundo: cores.primaria,
+    texto: cores.textoSobrePrimaria,
+    iconeFundo: cores.destaque,
+    iconeCor: cores.textoSobreDestaque,
+  },
+  amarelo: {
+    fundo: cores.destaque,
+    texto: cores.textoSobreDestaque,
+    iconeFundo: cores.primaria,
+    iconeCor: cores.destaque,
+  },
+  escuro: {
+    fundo: cores.primariaEscura,
+    texto: cores.textoSobrePrimaria,
+    iconeFundo: cores.prata,
+    iconeCor: cores.primariaEscura,
+  },
+};
+
+// Banners que passam sozinhos a cada poucos segundos e também podem ser
+// arrastados com o dedo.
+export default function CarrosselDestaques({
+  destaques,
+  aoPublicar,
+}: CarrosselDestaquesProps) {
+  const { width } = useWindowDimensions();
+  const larguraDoBanner = width - espaco.medio * 2;
+  const passo = larguraDoBanner + ESPACO_ENTRE_BANNERS;
+
+  const rolagem = useRef<ScrollViewInstance>(null);
+  const indiceAtual = useRef(0);
+  const arrastando = useRef(false);
+  const [indice, setIndice] = useState(0);
+
+  useEffect(() => {
+    if (destaques.length < 2) {
+      return;
+    }
+
+    const relogio = setInterval(() => {
+      if (arrastando.current) {
+        return;
+      }
+
+      const proximo = (indiceAtual.current + 1) % destaques.length;
+      indiceAtual.current = proximo;
+      setIndice(proximo);
+      rolagem.current?.scrollTo({ x: proximo * passo, animated: true });
+    }, INTERVALO_MS);
+
+    return () => clearInterval(relogio);
+  }, [destaques.length, passo]);
+
+  function aoTerminarDeRolar(evento: NativeSyntheticEvent<NativeScrollEvent>) {
+    arrastando.current = false;
+    const novoIndice = Math.round(evento.nativeEvent.contentOffset.x / passo);
+    indiceAtual.current = novoIndice;
+    setIndice(novoIndice);
+  }
+
+  return (
+    <View style={estilos.area}>
+      <ScrollView
+        ref={rolagem}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        snapToInterval={passo}
+        decelerationRate="fast"
+        contentContainerStyle={estilos.faixa}
+        onScrollBeginDrag={() => {
+          arrastando.current = true;
+        }}
+        onMomentumScrollEnd={aoTerminarDeRolar}
+      >
+        {destaques.map((destaque) => {
+          const visual = ESTILO_DO_BANNER[destaque.cor];
+
+          return (
+            <View
+              key={destaque.id}
+              style={[
+                estilos.banner,
+                { width: larguraDoBanner, backgroundColor: visual.fundo },
+              ]}
+            >
+              <View style={[estilos.icone, { backgroundColor: visual.iconeFundo }]}>
+                <Ionicons name={destaque.icone} size={26} color={visual.iconeCor} />
+              </View>
+              <View style={estilos.conteudo}>
+                <Text style={[estilos.titulo, { color: visual.texto }]}>
+                  {destaque.titulo}
+                </Text>
+                <Text style={[estilos.texto, { color: visual.texto }]}>
+                  {destaque.texto}
+                </Text>
+                {destaque.acao === "publicar" && (
+                  <View style={estilos.botao}>
+                    <BotaoAcao
+                      texto="+ Publicar agora"
+                      variante="destaque"
+                      onPress={aoPublicar}
+                    />
+                  </View>
+                )}
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+
+      <View style={estilos.pontos}>
+        {destaques.map((destaque, posicao) => (
+          <View
+            key={destaque.id}
+            style={[estilos.ponto, posicao === indice && estilos.pontoAtivo]}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  area: {
+    gap: espaco.pequeno,
+    paddingTop: espaco.medio,
+  },
+  faixa: {
+    gap: ESPACO_ENTRE_BANNERS,
+    paddingHorizontal: espaco.medio,
+  },
+  banner: {
+    flexDirection: "row",
+    gap: espaco.medio,
+    padding: espaco.medio,
+    borderRadius: raio.medio,
+    minHeight: 120,
+  },
+  icone: {
+    alignItems: "center",
+    justifyContent: "center",
+    width: 48,
+    height: 48,
+    borderRadius: raio.pilula,
+  },
+  conteudo: {
+    flex: 1,
+    gap: 4,
+  },
+  titulo: {
+    fontSize: 17,
+    fontWeight: "800",
+  },
+  texto: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  botao: {
+    alignSelf: "flex-start",
+    marginTop: espaco.pequeno,
+  },
+  pontos: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 6,
+  },
+  ponto: {
+    width: 8,
+    height: 8,
+    borderRadius: raio.pilula,
+    backgroundColor: cores.borda,
+  },
+  pontoAtivo: {
+    width: 22,
+    backgroundColor: cores.primaria,
+  },
+});
