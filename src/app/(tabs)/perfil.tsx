@@ -1,21 +1,157 @@
-import { StyleSheet, Text, View } from "react-native";
-import { cores, espaco } from "../../theme/tema";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useMemo } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import BotaoAcao from "../../components/BotaoAcao";
+import CartaoItem from "../../components/CartaoItem";
+import { useAuth } from "../../contexts/AuthContext";
+import { useItens } from "../../contexts/ItensContext";
+import { cores, espaco, raio } from "../../theme/tema";
+import { itensDoUsuario, ordenarItens } from "../../utils/filtros";
 
 export default function Perfil() {
+  const router = useRouter();
+  const { usuario, carregandoSessao, sair, definirDestinoAposLogin } = useAuth();
+  const { itens } = useItens();
+
+  const meusAnuncios = useMemo(
+    () => (usuario ? ordenarItens(itensDoUsuario(itens, usuario.id)) : []),
+    [itens, usuario],
+  );
+
+  if (carregandoSessao) {
+    return (
+      <View style={estilos.centro}>
+        <ActivityIndicator size="large" color={cores.primaria} />
+      </View>
+    );
+  }
+
+  if (!usuario) {
+    return (
+      <View style={estilos.centro}>
+        <Ionicons name="person-circle-outline" size={80} color={cores.primaria} />
+        <Text style={estilos.titulo}>Entre no VoltaPraMim</Text>
+        <Text style={estilos.textoSuave}>
+          Faça login para publicar itens e acompanhar os seus anúncios.
+        </Text>
+        <BotaoAcao
+          texto="Entrar"
+          icone="log-in-outline"
+          onPress={() => {
+            definirDestinoAposLogin(null);
+            router.push("/login");
+          }}
+        />
+      </View>
+    );
+  }
+
   return (
-    <View style={estilos.tela}>
-      <Text style={estilos.titulo}>Perfil</Text>
-    </View>
+    <FlatList
+      style={estilos.tela}
+      contentContainerStyle={estilos.lista}
+      data={meusAnuncios}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item, index }) => (
+        <CartaoItem
+          item={item}
+          posicao={index}
+          aoPressionar={(escolhido) => router.push(`/item/${escolhido.id}`)}
+        />
+      )}
+      ItemSeparatorComponent={() => <View style={estilos.separador} />}
+      ListHeaderComponent={
+        <View style={estilos.cabecalho}>
+          <View style={estilos.cartaoDoUsuario}>
+            <Ionicons name="person-circle" size={56} color={cores.primaria} />
+            <View style={estilos.dadosDoUsuario}>
+              <Text style={estilos.nome}>{usuario.nome}</Text>
+              <Text style={estilos.textoSuave}>{usuario.email}</Text>
+            </View>
+          </View>
+          <Text style={estilos.subtitulo}>Meus anúncios</Text>
+        </View>
+      }
+      ListEmptyComponent={
+        <Text style={[estilos.textoSuave, estilos.semAnuncios]}>
+          Você ainda não publicou nenhum item.
+        </Text>
+      }
+      ListFooterComponent={
+        <View style={estilos.rodape}>
+          <BotaoAcao
+            texto="Sair"
+            icone="log-out-outline"
+            variante="contorno"
+            cor={cores.erro}
+            onPress={sair}
+          />
+        </View>
+      }
+    />
   );
 }
 
 const estilos = StyleSheet.create({
   tela: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: espaco.medio,
     backgroundColor: cores.fundo,
   },
-  titulo: { fontSize: 22, fontWeight: "700", color: cores.texto },
+  lista: {
+    padding: espaco.medio,
+  },
+  centro: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: espaco.medio,
+    padding: espaco.grande,
+    backgroundColor: cores.fundo,
+  },
+  cabecalho: {
+    gap: espaco.medio,
+    marginBottom: espaco.medio,
+  },
+  cartaoDoUsuario: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: espaco.medio,
+    padding: espaco.medio,
+    borderRadius: raio.medio,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    backgroundColor: cores.superficie,
+  },
+  dadosDoUsuario: {
+    flex: 1,
+  },
+  nome: {
+    color: cores.texto,
+    fontSize: 20,
+    fontWeight: "800",
+  },
+  titulo: {
+    color: cores.texto,
+    fontSize: 22,
+    fontWeight: "800",
+  },
+  subtitulo: {
+    color: cores.texto,
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  textoSuave: {
+    color: cores.textoSuave,
+    textAlign: "center",
+  },
+  semAnuncios: {
+    paddingVertical: espaco.grande,
+  },
+  separador: {
+    height: espaco.pequeno + 4,
+  },
+  rodape: {
+    marginTop: espaco.grande,
+  },
 });
