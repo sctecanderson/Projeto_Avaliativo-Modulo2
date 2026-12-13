@@ -5,7 +5,6 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  Linking,
   ScrollView,
   Share,
   StyleSheet,
@@ -18,6 +17,7 @@ import Celebracao from "../../components/Celebracao";
 import Selo from "../../components/Selo";
 import { useAuth } from "../../contexts/AuthContext";
 import { useItens } from "../../contexts/ItensContext";
+import { abrirWhatsApp } from "../../services/contato";
 import { apagarItem, marcarComoResolvido } from "../../services/itens";
 import { vibrarSucesso } from "../../services/vibracao";
 import { cores, espaco, raio } from "../../theme/tema";
@@ -26,20 +26,11 @@ import { ICONE_DA_CATEGORIA } from "../../utils/categorias";
 import { formatarData } from "../../utils/datas";
 import { ehDono } from "../../utils/permissoes";
 import {
-  montarLinkWhatsApp,
   montarTextoParaCompartilhar,
   textoDoBotaoWhatsApp,
 } from "../../utils/whatsapp";
 
 const ZOOM_DO_MAPA = 0.005;
-
-async function abrirWhatsApp(item: Item) {
-  try {
-    await Linking.openURL(montarLinkWhatsApp(item));
-  } catch {
-    Alert.alert("WhatsApp", "Não foi possível abrir o WhatsApp.");
-  }
-}
 
 async function compartilhar(item: Item) {
   try {

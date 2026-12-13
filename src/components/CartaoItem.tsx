@@ -6,11 +6,15 @@ import Selo from "./Selo";
 import ToqueAnimado from "./ToqueAnimado";
 import type { Item } from "../types";
 import { ICONE_DA_CATEGORIA } from "../utils/categorias";
+import { textoDoBotaoWhatsApp } from "../utils/whatsapp";
 
 type CartaoItemProps = {
   item: Item;
   posicao: number;
   aoPressionar: (item: Item) => void;
+  // Quando informado, mostra o botão de contato direto no cartão
+  // (só para anúncios abertos).
+  aoContatar?: (item: Item) => void;
 };
 
 const ATRASO_POR_CARTAO_MS = 70;
@@ -20,6 +24,7 @@ export default function CartaoItem({
   item,
   posicao,
   aoPressionar,
+  aoContatar,
 }: CartaoItemProps) {
   const resolvido = item.status === "resolvido";
   const corDoTipo = item.tipo === "achado" ? cores.achado : cores.perdido;
@@ -71,6 +76,19 @@ export default function CartaoItem({
               {item.local}
             </Text>
           </View>
+
+          {aoContatar && !resolvido && (
+            <ToqueAnimado
+              onPress={() => aoContatar(item)}
+              vibrar
+              accessibilityRole="button"
+              accessibilityLabel={`${textoDoBotaoWhatsApp(item)} Falar com ${item.nomeContato} no WhatsApp`}
+              style={estilos.botaoContato}
+            >
+              <Ionicons name="logo-whatsapp" size={15} color={cores.textoSobrePrimaria} />
+              <Text style={estilos.textoContato}>{textoDoBotaoWhatsApp(item)}</Text>
+            </ToqueAnimado>
+          )}
         </View>
 
         <Ionicons name="chevron-forward" size={18} color={cores.prata} />
@@ -95,7 +113,23 @@ const estilos = StyleSheet.create({
   foto: {
     width: 88,
     height: 88,
-    borderRadius: raio.medio,
+    borderRadius: raio.pilula,
+  },
+  botaoContato: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: 6,
+    marginTop: 2,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: raio.pilula,
+    backgroundColor: cores.primaria,
+  },
+  textoContato: {
+    color: cores.textoSobrePrimaria,
+    fontSize: 13,
+    fontWeight: "800",
   },
   semFoto: {
     alignItems: "center",
@@ -104,8 +138,8 @@ const estilos = StyleSheet.create({
   },
   pontoDoTipo: {
     position: "absolute",
-    top: -3,
-    left: -3,
+    top: 4,
+    left: 4,
     width: 14,
     height: 14,
     borderRadius: raio.pilula,

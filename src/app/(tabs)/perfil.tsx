@@ -1,13 +1,17 @@
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 import BotaoAcao from "../../components/BotaoAcao";
-import CartaoItem from "../../components/CartaoItem";
+import CartaoGrande from "../../components/CartaoGrande";
+import LinhaDeMenu from "../../components/LinhaDeMenu";
 import { useAuth } from "../../contexts/AuthContext";
 import { useBoasVindas } from "../../contexts/BoasVindasContext";
 import { useItens } from "../../contexts/ItensContext";
-import { cores, espaco, raio } from "../../theme/tema";
+import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
+import { iniciais } from "../../utils/usuario";
+import { cores, espaco, raio, sombra } from "../../theme/tema";
 import { contarResolvidos, mensagemDeAjuda } from "../../utils/estatisticas";
 import { itensDoUsuario, ordenarItens } from "../../utils/filtros";
 
@@ -16,6 +20,7 @@ export default function Perfil() {
   const { usuario, carregandoSessao, sair, definirDestinoAposLogin } = useAuth();
   const { itens } = useItens();
   const { rever } = useBoasVindas();
+  const irParaPublicar = useIrParaPublicar();
 
   const meusAnuncios = useMemo(
     () => (usuario ? ordenarItens(itensDoUsuario(itens, usuario.id)) : []),
@@ -58,59 +63,105 @@ export default function Perfil() {
     );
   }
 
+  const abertos = meusAnuncios.length - resolvidos;
+
   return (
-    <FlatList
-      style={estilos.tela}
-      contentContainerStyle={estilos.lista}
-      data={meusAnuncios}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item, index }) => (
-        <CartaoItem
-          item={item}
-          posicao={index}
-          aoPressionar={(escolhido) => router.push(`/item/${escolhido.id}`)}
-        />
-      )}
-      ItemSeparatorComponent={() => <View style={estilos.separador} />}
-      ListHeaderComponent={
-        <View style={estilos.cabecalho}>
-          <View style={estilos.cartaoDoUsuario}>
-            <Ionicons name="person-circle" size={56} color={cores.primaria} />
-            <View style={estilos.dadosDoUsuario}>
-              <Text style={estilos.nome}>{usuario.nome}</Text>
-              <Text style={estilos.email}>{usuario.email}</Text>
+    <View style={estilos.tela}>
+      <FlatList
+        contentContainerStyle={estilos.lista}
+        data={meusAnuncios}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <CartaoGrande
+            item={item}
+            aoPressionar={(escolhido) => router.push(`/item/${escolhido.id}`)}
+          />
+        )}
+        ItemSeparatorComponent={() => <View style={estilos.separador} />}
+        ListHeaderComponent={
+          <View style={estilos.cabecalho}>
+            <LinearGradient
+              colors={[cores.primaria, cores.primariaEscura]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={estilos.cartaoDoUsuario}
+            >
+              <View style={estilos.avatar}>
+                <Text style={estilos.iniciais}>{iniciais(usuario.nome)}</Text>
+              </View>
+              <View style={estilos.dadosDoUsuario}>
+                <Text style={estilos.nome}>{usuario.nome}</Text>
+                <Text style={estilos.email}>{usuario.email}</Text>
+              </View>
+            </LinearGradient>
+
+            <View style={estilos.numeros}>
+              <Numero valor={meusAnuncios.length} texto="Publicados" />
+              <Numero valor={abertos} texto="Abertos" />
+              <Numero valor={resolvidos} texto="Resolvidos" destaque />
             </View>
+
+            <View style={estilos.cartaoDeAjuda}>
+              <Ionicons name="heart" size={24} color={cores.perdido} />
+              <Text style={estilos.textoDeAjuda}>{mensagemDeAjuda(resolvidos)}</Text>
+            </View>
+            <Text style={estilos.subtitulo}>Meus anúncios</Text>
           </View>
-          <View style={estilos.cartaoDeAjuda}>
-            <Ionicons name="heart" size={24} color={cores.perdido} />
-            <Text style={estilos.textoDeAjuda}>{mensagemDeAjuda(resolvidos)}</Text>
+        }
+        ListEmptyComponent={
+          <Text style={[estilos.textoSuave, estilos.semAnuncios]}>
+            Nada publicado ainda. Achou ou perdeu algo? Toque em "Publicar outro" aqui embaixo.
+          </Text>
+        }
+        ListFooterComponent={
+          <View style={estilos.rodape}>
+            <Text style={estilos.subtitulo}>Atalhos</Text>
+            <LinhaDeMenu
+              icone="map-outline"
+              texto="Ver itens no mapa"
+              onPress={() => router.push("/mapa")}
+            />
+            <LinhaDeMenu
+              icone="play-circle-outline"
+              texto="Rever apresentação"
+              onPress={rever}
+            />
+            <LinhaDeMenu
+              icone="log-out-outline"
+              texto="Sair"
+              cor={cores.erro}
+              onPress={sair}
+            />
           </View>
-          <Text style={estilos.subtitulo}>Meus anúncios</Text>
-        </View>
-      }
-      ListEmptyComponent={
-        <Text style={[estilos.textoSuave, estilos.semAnuncios]}>
-          Nada publicado ainda. Achou ou perdeu algo? Toque em "+ Publicar" no Mural.
-        </Text>
-      }
-      ListFooterComponent={
-        <View style={estilos.rodape}>
-          <BotaoAcao
-            texto="Rever apresentação"
-            icone="play-circle-outline"
-            variante="contorno"
-            onPress={rever}
-          />
-          <BotaoAcao
-            texto="Sair"
-            icone="log-out-outline"
-            variante="contorno"
-            cor={cores.erro}
-            onPress={sair}
-          />
-        </View>
-      }
-    />
+        }
+      />
+
+      <View style={estilos.botaoFlutuante}>
+        <BotaoAcao
+          texto="Publicar outro"
+          icone="add-circle-outline"
+          variante="destaque"
+          onPress={irParaPublicar}
+        />
+      </View>
+    </View>
+  );
+}
+
+function Numero({
+  valor,
+  texto,
+  destaque = false,
+}: {
+  valor: number;
+  texto: string;
+  destaque?: boolean;
+}) {
+  return (
+    <View style={estilos.numero}>
+      <Text style={[estilos.valor, destaque && { color: cores.achado }]}>{valor}</Text>
+      <Text style={estilos.rotulo}>{texto}</Text>
+    </View>
   );
 }
 
@@ -121,6 +172,7 @@ const estilos = StyleSheet.create({
   },
   lista: {
     padding: espaco.medio,
+    paddingBottom: 110,
   },
   centro: {
     flex: 1,
@@ -138,19 +190,60 @@ const estilos = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: espaco.medio,
-    padding: espaco.medio,
-    borderRadius: raio.medio,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    backgroundColor: cores.superficie,
+    padding: espaco.medio + 4,
+    borderRadius: raio.grande,
+    ...sombra.suave,
+  },
+  avatar: {
+    alignItems: "center",
+    justifyContent: "center",
+    width: 60,
+    height: 60,
+    borderRadius: raio.pilula,
+    borderWidth: 3,
+    borderColor: cores.destaque,
+    backgroundColor: "rgba(255,255,255,0.15)",
+  },
+  iniciais: {
+    color: cores.textoSobrePrimaria,
+    fontSize: 22,
+    fontWeight: "800",
   },
   dadosDoUsuario: {
     flex: 1,
   },
   nome: {
-    color: cores.texto,
+    color: cores.textoSobrePrimaria,
     fontSize: 20,
     fontWeight: "800",
+  },
+  numeros: {
+    flexDirection: "row",
+    gap: espaco.pequeno + 4,
+  },
+  numero: {
+    flex: 1,
+    alignItems: "center",
+    paddingVertical: espaco.medio - 2,
+    borderRadius: raio.medio,
+    backgroundColor: cores.superficie,
+    ...sombra.suave,
+  },
+  valor: {
+    color: cores.texto,
+    fontSize: 24,
+    fontWeight: "800",
+  },
+  rotulo: {
+    color: cores.textoSuave,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  botaoFlutuante: {
+    position: "absolute",
+    left: espaco.medio,
+    right: espaco.medio,
+    bottom: espaco.medio,
   },
   titulo: {
     color: cores.texto,
@@ -167,7 +260,7 @@ const estilos = StyleSheet.create({
     textAlign: "center",
   },
   email: {
-    color: cores.textoSuave,
+    color: "rgba(255,255,255,0.8)",
   },
   cartaoDeAjuda: {
     flexDirection: "row",
