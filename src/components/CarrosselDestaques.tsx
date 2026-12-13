@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef, useState } from "react";
 import {
   NativeScrollEvent,
@@ -10,7 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
-import { cores, espaco, raio } from "../theme/tema";
+import { cores, espaco, raio, sombra } from "../theme/tema";
 import type { CorDoDestaque, Destaque } from "../utils/destaques";
 import BotaoAcao from "./BotaoAcao";
 
@@ -24,22 +25,31 @@ const ESPACO_ENTRE_BANNERS = espaco.pequeno + 4;
 
 const ESTILO_DO_BANNER: Record<
   CorDoDestaque,
-  { fundo: string; texto: string; iconeFundo: string; iconeCor: string }
+  {
+    fundo: string;
+    degrade: readonly [string, string];
+    texto: string;
+    iconeFundo: string;
+    iconeCor: string;
+  }
 > = {
   verde: {
     fundo: cores.primaria,
+    degrade: [cores.primaria, cores.primariaEscura],
     texto: cores.textoSobrePrimaria,
     iconeFundo: cores.destaque,
     iconeCor: cores.textoSobreDestaque,
   },
   amarelo: {
     fundo: cores.destaque,
+    degrade: [cores.destaque, "#F0C800"],
     texto: cores.textoSobreDestaque,
     iconeFundo: cores.primaria,
     iconeCor: cores.destaque,
   },
   escuro: {
     fundo: cores.primariaEscura,
+    degrade: ["#00502A", "#00210B"],
     texto: cores.textoSobrePrimaria,
     iconeFundo: cores.prata,
     iconeCor: cores.primariaEscura,
@@ -106,13 +116,19 @@ export default function CarrosselDestaques({
           const visual = ESTILO_DO_BANNER[destaque.cor];
 
           return (
-            <View
+            <LinearGradient
               key={destaque.id}
-              style={[
-                estilos.banner,
-                { width: larguraDoBanner, backgroundColor: visual.fundo },
-              ]}
+              colors={visual.degrade}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={[estilos.banner, { width: larguraDoBanner }]}
             >
+              <Ionicons
+                name={destaque.icone}
+                size={120}
+                color={visual.texto}
+                style={estilos.marcaDagua}
+              />
               <View style={[estilos.icone, { backgroundColor: visual.iconeFundo }]}>
                 <Ionicons name={destaque.icone} size={26} color={visual.iconeCor} />
               </View>
@@ -133,7 +149,7 @@ export default function CarrosselDestaques({
                   </View>
                 )}
               </View>
-            </View>
+            </LinearGradient>
           );
         })}
       </ScrollView>
@@ -157,13 +173,22 @@ const estilos = StyleSheet.create({
   },
   faixa: {
     gap: ESPACO_ENTRE_BANNERS,
+    paddingBottom: 6,
   },
   banner: {
     flexDirection: "row",
     gap: espaco.medio,
     padding: espaco.medio,
-    borderRadius: raio.medio,
-    minHeight: 120,
+    borderRadius: raio.grande,
+    minHeight: 124,
+    overflow: "hidden",
+    ...sombra.suave,
+  },
+  marcaDagua: {
+    position: "absolute",
+    right: -18,
+    bottom: -26,
+    opacity: 0.1,
   },
   icone: {
     alignItems: "center",

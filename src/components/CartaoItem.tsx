@@ -1,8 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useEffect, useRef } from "react";
-import { Animated, Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { cores, espaco, raio } from "../theme/tema";
+import { Image, StyleSheet, Text, View } from "react-native";
+import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated";
+import { cores, espaco, raio, sombra } from "../theme/tema";
 import Selo from "./Selo";
+import ToqueAnimado from "./ToqueAnimado";
 import type { Item } from "../types";
 import { ICONE_DA_CATEGORIA } from "../utils/categorias";
 
@@ -12,57 +13,45 @@ type CartaoItemProps = {
   aoPressionar: (item: Item) => void;
 };
 
-const ATRASO_POR_CARTAO_MS = 60;
-const ATRASO_MAXIMO_MS = 400;
+const ATRASO_POR_CARTAO_MS = 70;
+const ATRASO_MAXIMO_MS = 420;
 
 export default function CartaoItem({
   item,
   posicao,
   aoPressionar,
 }: CartaoItemProps) {
-  const entrada = useRef(new Animated.Value(0)).current;
   const resolvido = item.status === "resolvido";
   const corDoTipo = item.tipo === "achado" ? cores.achado : cores.perdido;
 
-  useEffect(() => {
-    Animated.timing(entrada, {
-      toValue: 1,
-      duration: 350,
-      delay: Math.min(posicao * ATRASO_POR_CARTAO_MS, ATRASO_MAXIMO_MS),
-      useNativeDriver: true,
-    }).start();
-  }, [entrada, posicao]);
-
-  const deslocamento = entrada.interpolate({
-    inputRange: [0, 1],
-    outputRange: [16, 0],
-  });
-
   return (
     <Animated.View
-      style={{ opacity: entrada, transform: [{ translateY: deslocamento }] }}
+      entering={FadeInDown.delay(
+        Math.min(posicao * ATRASO_POR_CARTAO_MS, ATRASO_MAXIMO_MS),
+      ).springify()}
+      layout={LinearTransition}
     >
-      <Pressable
+      <ToqueAnimado
         onPress={() => aoPressionar(item)}
         accessibilityRole="button"
         accessibilityLabel={`${item.tipo}: ${item.titulo}, em ${item.local}`}
-        style={[
-          estilos.cartao,
-          { borderLeftColor: corDoTipo },
-          resolvido && estilos.cartaoResolvido,
-        ]}
+        accessibilityHint="Abre os detalhes do item"
+        style={[estilos.cartao, resolvido && estilos.cartaoResolvido]}
       >
-        {item.foto ? (
-          <Image source={{ uri: item.foto }} style={estilos.foto} />
-        ) : (
-          <View style={[estilos.foto, estilos.semFoto]}>
-            <Ionicons
-              name={ICONE_DA_CATEGORIA[item.categoria]}
-              size={32}
-              color={cores.textoSuave}
-            />
-          </View>
-        )}
+        <View>
+          {item.foto ? (
+            <Image source={{ uri: item.foto }} style={estilos.foto} />
+          ) : (
+            <View style={[estilos.foto, estilos.semFoto]}>
+              <Ionicons
+                name={ICONE_DA_CATEGORIA[item.categoria]}
+                size={34}
+                color={corDoTipo}
+              />
+            </View>
+          )}
+          <View style={[estilos.pontoDoTipo, { backgroundColor: corDoTipo }]} />
+        </View>
 
         <View style={estilos.conteudo}>
           <View style={estilos.linhaDosSelos}>
@@ -77,13 +66,15 @@ export default function CartaoItem({
             {item.titulo}
           </Text>
           <View style={estilos.linhaDoLocal}>
-            <Ionicons name="location-outline" size={14} color={cores.textoSuave} />
+            <Ionicons name="location" size={13} color={cores.primaria} />
             <Text style={estilos.local} numberOfLines={1}>
               {item.local}
             </Text>
           </View>
         </View>
-      </Pressable>
+
+        <Ionicons name="chevron-forward" size={18} color={cores.prata} />
+      </ToqueAnimado>
     </Animated.View>
   );
 }
@@ -91,26 +82,35 @@ export default function CartaoItem({
 const estilos = StyleSheet.create({
   cartao: {
     flexDirection: "row",
+    alignItems: "center",
     gap: espaco.medio,
-    padding: espaco.medio,
-    borderRadius: raio.medio,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    borderLeftWidth: 6,
+    padding: espaco.medio - 4,
+    borderRadius: raio.grande,
     backgroundColor: cores.superficie,
+    ...sombra.suave,
   },
   cartaoResolvido: {
     opacity: 0.55,
   },
   foto: {
-    width: 84,
-    height: 84,
-    borderRadius: raio.pequeno,
+    width: 88,
+    height: 88,
+    borderRadius: raio.medio,
   },
   semFoto: {
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: cores.fundo,
+  },
+  pontoDoTipo: {
+    position: "absolute",
+    top: -3,
+    left: -3,
+    width: 14,
+    height: 14,
+    borderRadius: raio.pilula,
+    borderWidth: 2.5,
+    borderColor: cores.superficie,
   },
   conteudo: {
     flex: 1,
@@ -125,6 +125,7 @@ const estilos = StyleSheet.create({
     color: cores.texto,
     fontSize: 16,
     fontWeight: "700",
+    letterSpacing: -0.2,
   },
   linhaDoLocal: {
     flexDirection: "row",

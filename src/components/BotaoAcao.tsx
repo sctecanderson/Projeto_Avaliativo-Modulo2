@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Text } from "react-native";
-import { cores, espaco, raio } from "../theme/tema";
+import { StyleSheet, Text } from "react-native";
+import { cores, espaco, raio, sombra } from "../theme/tema";
+import ToqueAnimado from "./ToqueAnimado";
 
 type NomeIcone = keyof typeof Ionicons.glyphMap;
 
@@ -29,21 +30,22 @@ export default function BotaoAcao({
   const corDoFundo = destaque ? cores.destaque : cor;
 
   return (
-    <Pressable
+    <ToqueAnimado
       onPress={onPress}
+      vibrar
       accessibilityRole="button"
       accessibilityLabel={texto}
-      style={({ pressed }) => [
+      style={[
         estilos.botao,
         contorno
           ? { borderColor: cor, backgroundColor: cores.superficie }
           : { borderColor: corDoFundo, backgroundColor: corDoFundo },
-        pressed && estilos.pressionado,
+        !contorno && sombra.suave,
       ]}
     >
       {icone && <Ionicons name={icone} size={20} color={corDoTexto} />}
       <Text style={[estilos.texto, { color: corDoTexto }]}>{texto}</Text>
-    </Pressable>
+    </ToqueAnimado>
   );
 }
 
@@ -53,13 +55,11 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: espaco.pequeno,
-    paddingVertical: 14,
+    minHeight: 48,
+    paddingVertical: 12,
     paddingHorizontal: espaco.grande,
     borderRadius: raio.pilula,
-    borderWidth: 2,
-  },
-  pressionado: {
-    opacity: 0.8,
+    borderWidth: 1.5,
   },
   texto: {
     fontSize: 16,

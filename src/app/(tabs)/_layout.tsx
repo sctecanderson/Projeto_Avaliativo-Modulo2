@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import type { ColorValue } from "react-native";
 import MarcaBruscando from "../../components/MarcaBruscando";
-import { cores } from "../../theme/tema";
+import { cores, sombra } from "../../theme/tema";
 
 type NomeIcone = keyof typeof Ionicons.glyphMap;
 
@@ -29,6 +29,16 @@ export default function LayoutDasAbas() {
         headerTitleStyle: { fontWeight: "700" },
         tabBarActiveTintColor: cores.primaria,
         tabBarInactiveTintColor: cores.textoSuave,
+        headerShadowVisible: false,
+        tabBarLabelStyle: { fontWeight: "700", fontSize: 12 },
+        tabBarStyle: {
+          height: 64,
+          paddingTop: 6,
+          paddingBottom: 8,
+          borderTopWidth: 0,
+          backgroundColor: cores.superficie,
+          ...sombra.forte,
+        },
       }}
     >
       <Tabs.Screen
