@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRef, useState } from "react";
 import {
   Animated,
+  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   Pressable,
@@ -97,7 +98,12 @@ export default function BoasVindas() {
                   { opacity: opacidade, transform: [{ scale: escala }] },
                 ]}
               >
-                <Ionicons name={slide.icone} size={96} color={cores.textoSobreDestaque} />
+                <Image
+                  source={slide.imagem}
+                  style={estilos.ilustracao}
+                  resizeMode="contain"
+                  accessibilityIgnoresInvertColors
+                />
               </Animated.View>
               <Animated.View
                 style={[
@@ -185,10 +191,10 @@ const estilos = StyleSheet.create({
   circulo: {
     alignItems: "center",
     justifyContent: "center",
-    width: 190,
-    height: 190,
-    borderRadius: raio.pilula,
-    backgroundColor: cores.destaque,
+  },
+  ilustracao: {
+    width: 290,
+    height: 290,
   },
   textos: {
     alignItems: "center",
