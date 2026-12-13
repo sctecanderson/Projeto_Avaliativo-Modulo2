@@ -18,9 +18,8 @@ import { useItens } from "../../contexts/ItensContext";
 import EsqueletoMural from "../../components/EsqueletoMural";
 import ToqueAnimado from "../../components/ToqueAnimado";
 import { useAuth } from "../../contexts/AuthContext";
-import { abrirWhatsApp } from "../../services/contato";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
-import { cores, espaco, raio, sombra, tipografia } from "../../theme/tema";
+import { cores, espaco, raio, sombra } from "../../theme/tema";
 import type { Item } from "../../types";
 import { montarDestaques } from "../../utils/destaques";
 import { filtrarItens, FiltroTipo, ordenarItens } from "../../utils/filtros";
@@ -88,48 +87,6 @@ export default function Mural() {
         </View>
       )}
 
-      <View style={estilos.topo}>
-        <View>
-          <Text style={estilos.saudacao}>
-            {usuario ? `Olá, ${usuario.nome.split(" ")[0]}` : "Olá, vizinho"}
-          </Text>
-          <Text style={estilos.pergunta}>O que você perdeu em Brusque?</Text>
-        </View>
-        <View style={estilos.campoDeBusca}>
-          <Ionicons name="search-outline" size={18} color={cores.textoSuave} />
-          <TextInput
-            value={busca}
-            onChangeText={setBusca}
-            placeholder="Buscar por título, descrição ou local"
-            placeholderTextColor={cores.textoSuave}
-            accessibilityLabel="Buscar itens"
-            style={estilos.entradaDeBusca}
-            returnKeyType="search"
-          />
-          {busca !== "" && (
-            <Pressable
-              onPress={() => setBusca("")}
-              accessibilityRole="button"
-              accessibilityLabel="Limpar busca"
-              hitSlop={8}
-            >
-              <Ionicons name="close-circle" size={18} color={cores.textoSuave} />
-            </Pressable>
-          )}
-        </View>
-
-        <View style={estilos.linhaDeChips}>
-          {FILTROS.map((opcao) => (
-            <Chip
-              key={opcao.valor}
-              texto={opcao.texto}
-              ativo={filtro === opcao.valor}
-              onPress={() => setFiltro(opcao.valor)}
-            />
-          ))}
-        </View>
-      </View>
-
       <FlatList
         data={itensVisiveis}
         keyExtractor={(item) => item.id}
@@ -138,14 +95,52 @@ export default function Mural() {
             item={item}
             posicao={index}
             aoPressionar={abrirDetalhe}
-            aoContatar={abrirWhatsApp}
           />
         )}
         contentContainerStyle={estilos.lista}
         ListHeaderComponent={
-          busca === "" ? (
-            <CarrosselDestaques destaques={destaques} aoPublicar={irParaPublicar} />
-          ) : undefined
+          <View style={estilos.topo}>
+            <Text style={estilos.saudacao}>
+              {usuario ? `Olá, ${usuario.nome.split(" ")[0]}` : "Olá, vizinho"}
+              <Text style={estilos.saudacaoSuave}> · perdeu ou achou algo em Brusque?</Text>
+            </Text>
+            {busca === "" && (
+              <CarrosselDestaques destaques={destaques} aoPublicar={irParaPublicar} />
+            )}
+            <View style={estilos.campoDeBusca}>
+              <Ionicons name="search-outline" size={18} color={cores.textoSuave} />
+              <TextInput
+                value={busca}
+                onChangeText={setBusca}
+                placeholder="Buscar por título, descrição ou local"
+                placeholderTextColor={cores.textoSuave}
+                accessibilityLabel="Buscar itens"
+                style={estilos.entradaDeBusca}
+                returnKeyType="search"
+              />
+              {busca !== "" && (
+                <Pressable
+                  onPress={() => setBusca("")}
+                  accessibilityRole="button"
+                  accessibilityLabel="Limpar busca"
+                  hitSlop={8}
+                >
+                  <Ionicons name="close-circle" size={18} color={cores.textoSuave} />
+                </Pressable>
+              )}
+            </View>
+
+            <View style={estilos.linhaDeChips}>
+              {FILTROS.map((opcao) => (
+                <Chip
+                  key={opcao.valor}
+                  texto={opcao.texto}
+                  ativo={filtro === opcao.valor}
+                  onPress={() => setFiltro(opcao.valor)}
+                />
+              ))}
+            </View>
+          </View>
         }
         ItemSeparatorComponent={() => <View style={estilos.separador} />}
         refreshControl={
@@ -203,8 +198,7 @@ const estilos = StyleSheet.create({
   },
   topo: {
     gap: espaco.medio,
-    padding: espaco.medio,
-    paddingBottom: espaco.pequeno,
+    paddingBottom: espaco.medio,
   },
   campoDeBusca: {
     flexDirection: "row",
@@ -227,7 +221,7 @@ const estilos = StyleSheet.create({
   lista: {
     flexGrow: 1,
     padding: espaco.medio,
-    paddingTop: espaco.pequeno,
+    paddingTop: espaco.medio,
     paddingBottom: 120,
   },
   separador: {
@@ -264,14 +258,13 @@ const estilos = StyleSheet.create({
     fontWeight: "800",
   },
   saudacao: {
-    color: cores.textoSuave,
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  pergunta: {
     color: cores.texto,
-    ...tipografia.titulo,
-    fontSize: 24,
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  saudacaoSuave: {
+    color: cores.textoSuave,
+    fontWeight: "500",
   },
   avisoOffline: {
     flexDirection: "row",

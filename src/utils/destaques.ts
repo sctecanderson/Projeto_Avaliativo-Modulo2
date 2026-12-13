@@ -1,7 +1,5 @@
-import type { Ionicons } from "@expo/vector-icons";
+import type { ImageSourcePropType } from "react-native";
 import type { Item } from "../types";
-
-type NomeIcone = keyof typeof Ionicons.glyphMap;
 
 export type CorDoDestaque = "verde" | "amarelo" | "escuro";
 
@@ -9,7 +7,8 @@ export type Destaque = {
   id: string;
   titulo: string;
   texto: string;
-  icone: NomeIcone;
+  // Ilustração com pessoas (assets/ilustracoes).
+  imagem: ImageSourcePropType;
   cor: CorDoDestaque;
   acao?: "publicar";
 };
@@ -53,14 +52,14 @@ export function montarDestaques(itens: Item[]): Destaque[] {
       id: "movimento",
       titulo: "Movimento do bairro",
       texto: textoDoMovimento(perdidos, achados),
-      icone: "pulse",
+      imagem: require("../../assets/ilustracoes/banner-movimento.png"),
       cor: "verde",
     },
     {
       id: "voltou",
       titulo: "Voltou pra casa",
       texto: textoDosResolvidos(resolvidos),
-      icone: "heart",
+      imagem: require("../../assets/ilustracoes/banner-voltou.png"),
       cor: "amarelo",
     },
     {
@@ -68,14 +67,14 @@ export function montarDestaques(itens: Item[]): Destaque[] {
       titulo: "Dica de segurança",
       texto:
         "Ao devolver ou buscar um objeto, combine o encontro em um lugar público e movimentado.",
-      icone: "shield-checkmark",
+      imagem: require("../../assets/ilustracoes/banner-dica.png"),
       cor: "escuro",
     },
     {
       id: "publicar",
       titulo: "Perdeu ou achou algo?",
       texto: "Publique em um minuto, com foto e localização.",
-      icone: "add-circle",
+      imagem: require("../../assets/ilustracoes/banner-publicar.png"),
       cor: "verde",
       acao: "publicar",
     },
