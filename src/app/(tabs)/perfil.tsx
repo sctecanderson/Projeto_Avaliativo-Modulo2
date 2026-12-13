@@ -67,7 +67,7 @@ export default function Perfil() {
             <Ionicons name="person-circle" size={56} color={cores.primaria} />
             <View style={estilos.dadosDoUsuario}>
               <Text style={estilos.nome}>{usuario.nome}</Text>
-              <Text style={estilos.textoSuave}>{usuario.email}</Text>
+              <Text style={estilos.email}>{usuario.email}</Text>
             </View>
           </View>
           <Text style={estilos.subtitulo}>Meus anúncios</Text>
@@ -144,6 +144,9 @@ const estilos = StyleSheet.create({
   textoSuave: {
     color: cores.textoSuave,
     textAlign: "center",
+  },
+  email: {
+    color: cores.textoSuave,
   },
   semAnuncios: {
     paddingVertical: espaco.grande,
