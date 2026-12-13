@@ -1,6 +1,13 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import BotaoAcao from "../components/BotaoAcao";
 import CampoTexto from "../components/CampoTexto";
 import { useAuth } from "../contexts/AuthContext";
@@ -36,13 +43,19 @@ export default function Login() {
   }
 
   return (
+    <KeyboardAvoidingView style={estilos.tela} behavior="padding">
     <ScrollView
       style={estilos.tela}
       contentContainerStyle={estilos.conteudo}
       keyboardShouldPersistTaps="handled"
     >
       <View style={estilos.cabecalho}>
-        <Ionicons name="location" size={48} color={cores.primaria} />
+        <Image
+          source={require("../../assets/ilustracoes/slide-3.png")}
+          style={estilos.ilustracao}
+          resizeMode="contain"
+          accessibilityIgnoresInvertColors
+        />
         <Text style={estilos.titulo}>Bruscando</Text>
         <Text style={estilos.subtitulo}>
           Perdeu? Bruscando, volta pra você.{"\n"}Entre para publicar achados e perdidos do seu bairro.
@@ -74,6 +87,7 @@ export default function Login() {
         <BotaoAcao texto="Entrar" icone="log-in-outline" onPress={enviar} />
       )}
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -90,6 +104,10 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     gap: espaco.pequeno,
     marginBottom: espaco.medio,
+  },
+  ilustracao: {
+    width: 190,
+    height: 190,
   },
   titulo: {
     color: cores.texto,
