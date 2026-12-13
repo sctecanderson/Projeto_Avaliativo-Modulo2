@@ -8,7 +8,7 @@ const buscarNaApi = api.get as jest.Mock;
 const ana = {
   id: "1",
   nome: "Ana",
-  email: "ana@voltapramim.app",
+  email: "ana@bruscando.app",
   senha: "123456",
   whatsapp: "47999990001",
 };
@@ -19,17 +19,17 @@ describe("autenticar", () => {
   test("devolve o usuário sem a senha quando e-mail e senha estão certos", async () => {
     buscarNaApi.mockResolvedValue({ data: [ana] });
 
-    const usuario = await autenticar("  ANA@voltapramim.app ", "123456");
+    const usuario = await autenticar("  ANA@bruscando.app ", "123456");
 
     expect(usuario).toEqual({
       id: "1",
       nome: "Ana",
-      email: "ana@voltapramim.app",
+      email: "ana@bruscando.app",
       whatsapp: "47999990001",
     });
     expect(usuario).not.toHaveProperty("senha");
     expect(buscarNaApi).toHaveBeenCalledWith("/usuarios", {
-      params: { email: "ana@voltapramim.app" },
+      params: { email: "ana@bruscando.app" },
     });
   });
 
