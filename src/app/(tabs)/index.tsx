@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Pressable,
   RefreshControl,
@@ -11,13 +10,15 @@ import {
   TextInput,
   View,
 } from "react-native";
-import BotaoAcao from "../../components/BotaoAcao";
 import CartaoItem from "../../components/CartaoItem";
 import CarrosselDestaques from "../../components/CarrosselDestaques";
 import Chip from "../../components/Chip";
 import { useItens } from "../../contexts/ItensContext";
+import EsqueletoMural from "../../components/EsqueletoMural";
+import ToqueAnimado from "../../components/ToqueAnimado";
+import { useAuth } from "../../contexts/AuthContext";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
-import { cores, espaco, raio } from "../../theme/tema";
+import { cores, espaco, raio, sombra, tipografia } from "../../theme/tema";
 import type { Item } from "../../types";
 import { montarDestaques } from "../../utils/destaques";
 import { filtrarItens, FiltroTipo, ordenarItens } from "../../utils/filtros";
@@ -31,6 +32,7 @@ const FILTROS: { valor: FiltroTipo; texto: string }[] = [
 export default function Mural() {
   const router = useRouter();
   const irParaPublicar = useIrParaPublicar();
+  const { usuario } = useAuth();
   const { itens, carregando, erro, offline, recarregar } = useItens();
   const [filtro, setFiltro] = useState<FiltroTipo>("todos");
   const [busca, setBusca] = useState("");
@@ -51,9 +53,8 @@ export default function Mural() {
 
   if (primeiraCarga) {
     return (
-      <View style={estilos.centro}>
-        <ActivityIndicator size="large" color={cores.primaria} />
-        <Text style={estilos.textoSuave}>Bruscando o mural...</Text>
+      <View style={estilos.tela}>
+        <EsqueletoMural />
       </View>
     );
   }
@@ -86,6 +87,12 @@ export default function Mural() {
       )}
 
       <View style={estilos.topo}>
+        <View>
+          <Text style={estilos.saudacao}>
+            {usuario ? `Olá, ${usuario.nome.split(" ")[0]}` : "Olá, vizinho"}
+          </Text>
+          <Text style={estilos.pergunta}>O que você perdeu em Brusque?</Text>
+        </View>
         <View style={estilos.campoDeBusca}>
           <Ionicons name="search-outline" size={18} color={cores.textoSuave} />
           <TextInput
@@ -154,7 +161,16 @@ export default function Mural() {
       />
 
       <View style={estilos.botaoFlutuante}>
-        <BotaoAcao texto="+ Publicar" variante="destaque" onPress={irParaPublicar} />
+        <ToqueAnimado
+          onPress={irParaPublicar}
+          vibrar
+          accessibilityRole="button"
+          accessibilityLabel="Publicar um item"
+          style={estilos.fab}
+        >
+          <Ionicons name="add" size={26} color={cores.textoSobreDestaque} />
+          <Text style={estilos.textoDoFab}>Publicar</Text>
+        </ToqueAnimado>
       </View>
     </View>
   );
@@ -184,13 +200,12 @@ const estilos = StyleSheet.create({
     gap: espaco.pequeno,
     paddingHorizontal: espaco.medio,
     borderRadius: raio.pilula,
-    borderWidth: 1,
-    borderColor: cores.borda,
     backgroundColor: cores.superficie,
+    ...sombra.suave,
   },
   entradaDeBusca: {
     flex: 1,
-    paddingVertical: 10,
+    paddingVertical: 13,
     color: cores.texto,
   },
   linhaDeChips: {
@@ -215,7 +230,32 @@ const estilos = StyleSheet.create({
     position: "absolute",
     right: espaco.medio,
     bottom: espaco.medio,
-    elevation: 4,
+  },
+  fab: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    minHeight: 54,
+    paddingLeft: espaco.medio,
+    paddingRight: espaco.medio + 4,
+    borderRadius: raio.pilula,
+    backgroundColor: cores.destaque,
+    ...sombra.forte,
+  },
+  textoDoFab: {
+    color: cores.textoSobreDestaque,
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  saudacao: {
+    color: cores.textoSuave,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  pergunta: {
+    color: cores.texto,
+    ...tipografia.titulo,
+    fontSize: 24,
   },
   avisoOffline: {
     flexDirection: "row",

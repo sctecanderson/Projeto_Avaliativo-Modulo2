@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import ToqueAnimado from "./ToqueAnimado";
 import { cores, espaco, raio } from "../theme/tema";
 
 type ChipProps = {
@@ -9,19 +10,23 @@ type ChipProps = {
 
 export default function Chip({ texto, ativo, onPress }: ChipProps) {
   return (
-    <Pressable
+    <ToqueAnimado
       onPress={onPress}
+      vibrar
+      escala={0.94}
       accessibilityRole="button"
       accessibilityState={{ selected: ativo }}
       style={[estilos.chip, ativo && estilos.chipAtivo]}
     >
       <Text style={[estilos.texto, ativo && estilos.textoAtivo]}>{texto}</Text>
-    </Pressable>
+    </ToqueAnimado>
   );
 }
 
 const estilos = StyleSheet.create({
   chip: {
+    minHeight: 44,
+    justifyContent: "center",
     paddingVertical: espaco.pequeno,
     paddingHorizontal: espaco.medio,
     borderRadius: raio.pilula,

@@ -113,7 +113,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **45 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao` e `CarrosselDestaques`.
+São **48 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -168,7 +168,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual` e `feature/experiencia-inicial`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial` e `feature/visual-premium`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
@@ -178,3 +178,11 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 - Trocar o json-server por um back-end de verdade (Supabase ou Firebase) com upload da foto.
 - Filtro por categoria e ordenação por "mais perto de mim".
 - Modo escuro.
+
+## Acabamento visual (feature/visual-premium)
+
+- **Toque com mola**: botões, chips, cartões e o botão "Publicar" encolhem levemente ao toque (Reanimated) e dão uma vibração curta. Quem usa "reduzir movimento" no Android não vê a mola.
+- **Cartões com sombra suave** e entrada animada em cascata, em vez de bordas duras.
+- **Skeleton de carregamento**: o mural mostra cartões "fantasma" pulsando enquanto carrega.
+- **Banners em degradê** (`expo-linear-gradient`) com ícone em marca d'água.
+- **Saudação personalizada** no topo do Mural e barra de abas elevada.
