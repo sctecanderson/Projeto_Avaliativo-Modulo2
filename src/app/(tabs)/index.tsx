@@ -13,11 +13,13 @@ import {
 } from "react-native";
 import BotaoAcao from "../../components/BotaoAcao";
 import CartaoItem from "../../components/CartaoItem";
+import CarrosselDestaques from "../../components/CarrosselDestaques";
 import Chip from "../../components/Chip";
 import { useItens } from "../../contexts/ItensContext";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
 import { cores, espaco, raio } from "../../theme/tema";
 import type { Item } from "../../types";
+import { montarDestaques } from "../../utils/destaques";
 import { filtrarItens, FiltroTipo, ordenarItens } from "../../utils/filtros";
 
 const FILTROS: { valor: FiltroTipo; texto: string }[] = [
@@ -37,6 +39,8 @@ export default function Mural() {
     () => ordenarItens(filtrarItens(itens, filtro, busca)),
     [itens, filtro, busca],
   );
+
+  const destaques = useMemo(() => montarDestaques(itens), [itens]);
 
   const abrirDetalhe = useCallback(
     (item: Item) => router.push(`/item/${item.id}`),
@@ -124,6 +128,11 @@ export default function Mural() {
           <CartaoItem item={item} posicao={index} aoPressionar={abrirDetalhe} />
         )}
         contentContainerStyle={estilos.lista}
+        ListHeaderComponent={
+          busca === "" ? (
+            <CarrosselDestaques destaques={destaques} aoPublicar={irParaPublicar} />
+          ) : undefined
+        }
         ItemSeparatorComponent={() => <View style={estilos.separador} />}
         refreshControl={
           <RefreshControl
