@@ -1,8 +1,10 @@
-# VoltaPraMim
+# Bruscando
 
-**Achados e perdidos do bairro, em Brusque/SC.**
+**Perdeu? Bruscando, volta pra você.**
 
-Todo bairro tem aquele grupo de WhatsApp cheio de mensagens como "alguém viu uma chave perdida na praça?". As mensagens se perdem no meio da conversa, ninguém sabe onde foi, não tem foto e quem perdeu nunca fica sabendo. O **VoltaPraMim** organiza isso em um mural: cada objeto perdido ou achado vira um anúncio com foto, local e ponto no mapa, e quem se reconhece no anúncio chama a pessoa direto no WhatsApp, com a mensagem já escrita.
+Achados e perdidos do bairro, em Brusque/SC. O nome é um trocadilho entre *Brusque* e *buscando*.
+
+Todo bairro tem aquele grupo de WhatsApp cheio de mensagens como "alguém viu uma chave perdida na praça?". As mensagens se perdem no meio da conversa, ninguém sabe onde foi, não tem foto e quem perdeu nunca fica sabendo. O **Bruscando** organiza isso em um mural: cada objeto perdido ou achado vira um anúncio com foto, local e ponto no mapa, e quem se reconhece no anúncio chama a pessoa direto no WhatsApp, com a mensagem já escrita.
 
 Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito individualmente.
 
@@ -32,6 +34,11 @@ Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
 - **Meus anúncios** na aba Perfil.
 - **Só quem publicou** pode marcar o anúncio como resolvido ou apagá-lo.
 - **Modo offline:** sem internet, o mural mostra a última lista salva no aparelho, com um aviso.
+- **Detalhes de experiência:** animação ao marcar como resolvido ("Voltou pra casa!") com vibração, vibração ao publicar, e um contador no Perfil de quantas pessoas você já ajudou a reencontrar o que perderam.
+
+## Identidade visual
+
+A paleta vem do brasão de Brusque: verde do escudo (`#006C30`), amarelo da coroa (`#FCE400`), vermelho da fita para itens perdidos (`#C0000C`) e prata. Todas as cores ficam em `src/theme/tema.ts`. O ícone e o splash são próprios (alfinete com lupa) e usam apenas essas cores.
 
 ## Tecnologias
 
@@ -45,7 +52,7 @@ Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
 | Sessão | expo-secure-store |
 | Offline | expo-sqlite |
 | Recursos nativos | expo-camera, expo-location, react-native-maps, `Linking` e `Share` |
-| Animação | `Animated` (cartões do mural entrando em sequência) |
+| Animação e vibração | `Animated` (cartões do mural, celebração) e expo-haptics |
 | Testes | Jest + React Native Testing Library (jest-expo) |
 | Build | EAS Build (APK) |
 
@@ -89,9 +96,9 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 
 | Usuário | E-mail | Senha |
 |---|---|---|
-| Ana | `ana@voltapramim.app` | `123456` |
-| Bruno | `bruno@voltapramim.app` | `123456` |
-| Carla | `carla@voltapramim.app` | `123456` |
+| Ana | `ana@bruscando.app` | `123456` |
+| Bruno | `bruno@bruscando.app` | `123456` |
+| Carla | `carla@bruscando.app` | `123456` |
 
 ### Problemas comuns no Windows
 
@@ -104,7 +111,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **36 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e os componentes `Chip` e `BotaoAcao`.
+São **39 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil e os componentes `Chip` e `BotaoAcao`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -140,7 +147,7 @@ O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário po
 │   │   ├── item/[id].tsx     detalhe (rota dinâmica)
 │   │   ├── novo.tsx          publicar (só logado)
 │   │   └── login.tsx         login
-│   ├── components/           Chip, CartaoItem, Selo, BotaoAcao, CampoTexto, CameraFoto...
+│   ├── components/           Chip, CartaoItem, Selo, BotaoAcao, CampoTexto, CameraFoto, Celebracao...
 │   ├── contexts/             AuthContext e ItensContext
 │   ├── hooks/                useLocalizacao, useIrParaPublicar
 │   ├── schemas/              item.ts (Zod)
@@ -159,7 +166,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono` e `feature/testes-e-docs`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs` e `feature/identidade-visual`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
