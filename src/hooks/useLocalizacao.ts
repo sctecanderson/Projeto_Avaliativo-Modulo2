@@ -6,8 +6,8 @@ const AVISO_SEM_PERMISSAO =
   "Sem permissão de localização. Você ainda pode publicar sem o ponto no mapa.";
 const AVISO_DE_FALHA = "Não foi possível pegar a sua localização. Tente de novo.";
 
-export function useLocalizacao() {
-  const [coordenada, setCoordenada] = useState<Coordenada | null>(null);
+export function useLocalizacao(inicial: Coordenada | null = null) {
+  const [coordenada, setCoordenada] = useState<Coordenada | null>(inicial);
   const [buscando, setBuscando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
 
