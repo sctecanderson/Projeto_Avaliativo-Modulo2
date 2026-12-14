@@ -35,6 +35,8 @@ export default function CarrosselDestaques({
 }: CarrosselDestaquesProps) {
   const { width } = useWindowDimensions();
   const larguraDoBanner = width - espaco.medio * 2;
+  // A foto é 16:9. Largura e altura exatas, em pixels, para nada ser cortado.
+  const alturaDoBanner = Math.round(larguraDoBanner * PROPORCAO_DA_FOTO);
   const passo = larguraDoBanner + ESPACO_ENTRE_BANNERS;
   const total = SLIDES_DE_BOAS_VINDAS.length;
 
@@ -91,12 +93,12 @@ export default function CarrosselDestaques({
               accessibilityRole={ehConvite ? "button" : "image"}
               accessibilityLabel={slide.titulo}
               accessibilityHint={ehConvite ? "Abre a tela para publicar um item" : undefined}
-              style={[estilos.banner, { width: larguraDoBanner }]}
+              style={[estilos.banner, { width: larguraDoBanner, height: alturaDoBanner }]}
             >
               <Image
                 source={slide.imagem}
-                style={estilos.foto}
-                resizeMode="cover"
+                style={[estilos.foto, { width: larguraDoBanner, height: alturaDoBanner }]}
+                resizeMode="contain"
                 accessibilityIgnoresInvertColors
               />
             </ToqueAnimado>
@@ -132,8 +134,6 @@ const estilos = StyleSheet.create({
     ...sombra.suave,
   },
   foto: {
-    width: "100%",
-    aspectRatio: 1 / PROPORCAO_DA_FOTO,
     borderRadius: raio.grande,
   },
   pontos: {
