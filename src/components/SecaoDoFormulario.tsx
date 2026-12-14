@@ -7,6 +7,8 @@ type SecaoDoFormularioProps = {
   titulo: string;
   dica?: string;
   children: ReactNode;
+  // Avisa onde a seção está na rolagem (para levar a pessoa até o erro).
+  aoMedir?: (posicaoY: number) => void;
 };
 
 // Cartão de um passo do formulário: número, título, dica e o conteúdo.
@@ -15,9 +17,13 @@ export default function SecaoDoFormulario({
   titulo,
   dica,
   children,
+  aoMedir,
 }: SecaoDoFormularioProps) {
   return (
-    <View style={estilos.cartao}>
+    <View
+      style={estilos.cartao}
+      onLayout={(evento) => aoMedir?.(evento.nativeEvent.layout.y)}
+    >
       <View style={estilos.cabecalho}>
         <View style={estilos.numero}>
           <Text style={estilos.textoDoNumero}>{numero}</Text>
