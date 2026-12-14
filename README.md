@@ -13,7 +13,7 @@ Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito indi
 ## Links
 
 - Vídeo de apresentação: _(adicionar o link do Google Drive ou do YouTube)_
-- Download do APK: _(adicionar o link gerado pelo EAS, se foi gerado)_
+- Download do APK: [build no EAS](https://expo.dev/accounts/sctec.anderson/projects/bruscando/builds/ad1f5ce3-b788-403e-92eb-9869c5cd4960)
 
 ## Prints
 
