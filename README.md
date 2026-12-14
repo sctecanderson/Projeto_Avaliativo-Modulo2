@@ -17,11 +17,15 @@ Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito indi
 
 ## Prints
 
-Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
+| Mural | Detalhe | Mapa | Perfil |
+|---|---|---|---|
+| <img src="docs/prints/01-mural.jpg" width="190"> | <img src="docs/prints/02-detalhe.jpg" width="190"> | <img src="docs/prints/03-mapa.jpg" width="190"> | <img src="docs/prints/04-perfil.jpg" width="190"> |
 
-| Mural | Detalhe | Mapa | Publicar | Perfil |
-|---|---|---|---|---|
-| `docs/prints/mural.png` | `docs/prints/detalhe.png` | `docs/prints/mapa.png` | `docs/prints/publicar.png` | `docs/prints/perfil.png` |
+**Publicar** (cinco passos, com aviso do que falta preencher):
+
+| Passos 1 e 2 | Passos 3 e 4 | Passo 5 (foto) |
+|---|---|---|
+| <img src="docs/prints/05-publicar-passos-1-e-2.jpg" width="190"> | <img src="docs/prints/06-publicar-categoria-e-local.jpg" width="190"> | <img src="docs/prints/07-publicar-foto.jpg" width="190"> |
 
 ## O que o app faz
 
