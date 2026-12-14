@@ -16,17 +16,40 @@ export async function listarItens(): Promise<Item[]> {
   return ((data ?? []) as LinhaDeItem[]).map(linhaParaItem);
 }
 
-export async function criarItem(novoItem: NovoItem): Promise<Item> {
-  let foto = novoItem.foto;
-
-  // A foto tirada fica no celular; sobe para o Storage antes de salvar o item.
-  if (foto !== "" && !ehEnderecoDaWeb(foto)) {
-    foto = await enviarFoto(`${novoItem.usuarioId}/itens/${Date.now()}.jpg`, foto);
+// A foto tirada fica no celular; sobe para o Storage antes de salvar o item.
+// Foto que já está na internet (ou nenhuma) fica como está.
+async function prepararFoto(item: NovoItem): Promise<string> {
+  if (item.foto === "" || ehEnderecoDaWeb(item.foto)) {
+    return item.foto;
   }
+
+  return enviarFoto(`${item.usuarioId}/itens/${Date.now()}.jpg`, item.foto);
+}
+
+export async function criarItem(novoItem: NovoItem): Promise<Item> {
+  const foto = await prepararFoto(novoItem);
 
   const { data, error } = await supabase
     .from("itens")
     .insert(itemParaLinha(novoItem, foto))
+    .select()
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return linhaParaItem(data as LinhaDeItem);
+}
+
+// Salva a edição do anúncio. Id, dono, data e status não mudam.
+export async function atualizarItem(id: string, item: NovoItem): Promise<Item> {
+  const foto = await prepararFoto(item);
+
+  const { data, error } = await supabase
+    .from("itens")
+    .update(itemParaLinha(item, foto))
+    .eq("id", id)
     .select()
     .single();
 

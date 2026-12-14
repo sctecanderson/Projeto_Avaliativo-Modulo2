@@ -1,4 +1,4 @@
-import { apagarItem, criarItem, marcarComoResolvido } from "../src/services/itens";
+import { apagarItem, atualizarItem, criarItem, marcarComoResolvido } from "../src/services/itens";
 import { supabase } from "../src/services/supabase";
 import type { NovoItem } from "../src/types";
 
@@ -31,6 +31,31 @@ describe("serviço de itens", () => {
     await apagarItem("7");
 
     expect(eq).toHaveBeenCalledWith("id", "7");
+  });
+
+  test("atualizarItem salva a edição sem mexer em dono, data ou status", async () => {
+    const eq = jest.fn().mockReturnValue({
+      select: () => ({ single: async () => ({ data: { id: "7" }, error: null }) }),
+    });
+    const update = jest.fn().mockReturnValue({ eq });
+    de.mockReturnValue({ update });
+
+    await atualizarItem("7", {
+      titulo: "Carteira marrom",
+      foto: "https://exemplo/antiga.jpg",
+      coordenada: null,
+      status: "aberto",
+      usuarioId: "u1",
+      criadoEm: "2026-12-01T10:00:00Z",
+    } as NovoItem);
+
+    expect(eq).toHaveBeenCalledWith("id", "7");
+    const enviado = update.mock.calls[0][0];
+    expect(enviado.titulo).toBe("Carteira marrom");
+    expect(enviado.foto_url).toBe("https://exemplo/antiga.jpg");
+    expect(enviado).not.toHaveProperty("usuario_id");
+    expect(enviado).not.toHaveProperty("status");
+    expect(enviado).not.toHaveProperty("criado_em");
   });
 
   test("repassa o erro quando o banco recusa", async () => {

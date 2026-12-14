@@ -181,6 +181,12 @@ export default function Detalhe() {
                 />
               )}
               <BotaoAcao
+                texto="Editar anúncio"
+                icone="create-outline"
+                variante="contorno"
+                onPress={() => router.push({ pathname: "/novo", params: { id: item.id } })}
+              />
+              <BotaoAcao
                 texto="Apagar anúncio"
                 icone="trash-outline"
                 variante="contorno"

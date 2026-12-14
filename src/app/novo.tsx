@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Controller, FieldErrors, useForm } from "react-hook-form";
 import {
@@ -24,19 +24,24 @@ import { useItens } from "../contexts/ItensContext";
 import { useLocalizacao } from "../hooks/useLocalizacao";
 import { FormularioItem, itemSchema } from "../schemas/item";
 import { escolherFotoDoItem } from "../services/fotos";
-import { criarItem } from "../services/itens";
+import { atualizarItem, criarItem } from "../services/itens";
 import { vibrarSucesso } from "../services/vibracao";
 import { cores, espaco, raio, sombra } from "../theme/tema";
 import { CATEGORIAS } from "../types";
 import { ICONE_DA_CATEGORIA } from "../utils/categorias";
 import { montarNovoItem } from "../utils/novoItem";
+import { ehDono } from "../utils/permissoes";
 
 const ESPACO_DA_GRADE = espaco.pequeno + 2;
 
 const MENSAGEM_DE_FALHA_AO_PUBLICAR =
   "Não foi possível publicar. Verifique a conexão e tente de novo.";
+const MENSAGEM_DE_FALHA_AO_SALVAR =
+  "Não foi possível salvar. Verifique a conexão e tente de novo.";
 
+// Publica um anúncio novo ou, quando vem o "id", edita um que já existe.
 export default function Novo() {
+  const { id } = useLocalSearchParams<{ id?: string }>();
   const router = useRouter();
   const { width } = useWindowDimensions();
   // 3 cartões por linha: largura da tela menos as margens da tela e do cartão
@@ -45,11 +50,15 @@ export default function Novo() {
     (width - espaco.medio * 2 - (espaco.medio + 2) * 2 - ESPACO_DA_GRADE * 2) / 3,
   );
   const { usuario } = useAuth();
-  const { recarregar } = useItens();
+  const { itens, recarregar } = useItens();
+  // O anúncio em edição é lido uma vez, para preencher o formulário.
+  const [original] = useState(() =>
+    itens.find((item) => item.id === id && ehDono(usuario, item)),
+  );
   const { coordenada, buscando, aviso, marcarLocalizacao, removerLocalizacao } =
-    useLocalizacao();
+    useLocalizacao(original?.coordenada);
 
-  const [foto, setFoto] = useState<string | null>(null);
+  const [foto, setFoto] = useState<string | null>(original?.foto || null);
   const [tirandoFoto, setTirandoFoto] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erroDeEnvio, setErroDeEnvio] = useState<string | null>(null);
@@ -63,7 +72,15 @@ export default function Novo() {
     formState: { errors },
   } = useForm<FormularioItem>({
     resolver: zodResolver(itemSchema),
-    defaultValues: { titulo: "", descricao: "", local: "" },
+    defaultValues: original
+      ? {
+          tipo: original.tipo,
+          titulo: original.titulo,
+          descricao: original.descricao,
+          categoria: original.categoria,
+          local: original.local,
+        }
+      : { titulo: "", descricao: "", local: "" },
   });
 
   // Quando falta algo, a pessoa vê a lista do que falta embaixo (perto do botão)
@@ -97,12 +114,19 @@ export default function Novo() {
     setErroDeEnvio(null);
 
     try {
-      await criarItem(montarNovoItem(formulario, usuario, foto, coordenada));
+      const dados = montarNovoItem(formulario, usuario, foto, coordenada);
+
+      if (original) {
+        await atualizarItem(original.id, dados);
+      } else {
+        await criarItem(dados);
+      }
+
       vibrarSucesso();
       await recarregar();
       router.back();
     } catch {
-      setErroDeEnvio(MENSAGEM_DE_FALHA_AO_PUBLICAR);
+      setErroDeEnvio(original ? MENSAGEM_DE_FALHA_AO_SALVAR : MENSAGEM_DE_FALHA_AO_PUBLICAR);
       setEnviando(false);
     }
   }
@@ -119,6 +143,14 @@ export default function Novo() {
     }
   }
 
+  if (id && !original) {
+    return (
+      <View style={[estilos.tela, estilos.semAnuncio]}>
+        <Text style={estilos.textoSemFoto}>Este anúncio não está disponível para edição.</Text>
+      </View>
+    );
+  }
+
   if (tirandoFoto) {
     return (
       <CameraFoto
@@ -133,6 +165,7 @@ export default function Novo() {
 
   return (
     <View style={estilos.tela}>
+      {original && <Stack.Screen options={{ title: "Editar anúncio" }} />}
       <ScrollView
         ref={rolagem}
         contentContainerStyle={estilos.conteudo}
@@ -358,8 +391,8 @@ export default function Novo() {
           <ActivityIndicator size="large" color={cores.primaria} />
         ) : (
           <BotaoAcao
-            texto="Publicar no mural"
-            icone="paper-plane-outline"
+            texto={original ? "Salvar alterações" : "Publicar no mural"}
+            icone={original ? "save-outline" : "paper-plane-outline"}
             onPress={handleSubmit(publicar, aoFalharNaValidacao)}
           />
         )}
@@ -372,6 +405,11 @@ const estilos = StyleSheet.create({
   tela: {
     flex: 1,
     backgroundColor: cores.fundo,
+  },
+  semAnuncio: {
+    alignItems: "center",
+    justifyContent: "center",
+    padding: espaco.medio,
   },
   conteudo: {
     gap: espaco.medio,

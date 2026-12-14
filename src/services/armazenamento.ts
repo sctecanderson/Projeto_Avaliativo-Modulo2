@@ -1,3 +1,5 @@
+import { File } from "expo-file-system";
+
 import { supabase } from "./supabase";
 
 const PASTA_DAS_FOTOS = "fotos";
@@ -10,7 +12,10 @@ export function ehEnderecoDaWeb(foto: string): boolean {
 // o endereço público dela. O parâmetro "caminho" começa pelo id de quem envia,
 // que é o que as regras de segurança exigem.
 export async function enviarFoto(caminho: string, uriLocal: string): Promise<string> {
-  const arquivo = await (await fetch(uriLocal)).arrayBuffer();
+  // Lê o arquivo direto do aparelho. Com fetch() o Expo Go devolvia o texto
+  // "File not found", que era enviado no lugar da foto. Se a leitura falhar,
+  // isto lança um erro e nada é enviado.
+  const arquivo = await new File(uriLocal).arrayBuffer();
 
   const { error } = await supabase.storage
     .from(PASTA_DAS_FOTOS)
