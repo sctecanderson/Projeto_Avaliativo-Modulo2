@@ -40,7 +40,7 @@ Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito indi
 - **Modo offline:** sem internet, o mural mostra a última lista salva no aparelho, com um aviso.
 - **Apresentação de boas-vindas** na primeira vez que o app abre: slides em tela cheia com animação, botão "Pular" e "Começar". Dá para rever pelo Perfil, em "Rever apresentação".
 - **Carrossel de fotos no topo do Mural**, acima da busca: 4 fotos de Brusque que passam sozinhas ou arrastadas (a última, "Ajude o bairro", abre a tela de publicar) e uma linha com os números reais do bairro (itens abertos e itens que já voltaram pra casa). A logo fica no topo e some ao rolar.
-- **Foto do perfil**: toque no avatar para tirar uma foto, escolher da galeria ou remover. A foto fica no servidor (json-server), não na sessão.
+- **Foto do perfil**: toque no avatar para tirar uma foto, escolher da galeria ou remover. A foto vai para o Supabase Storage.
 - **Detalhes de experiência:** animação ao marcar como resolvido ("Voltou pra casa!") com vibração, vibração ao publicar, e um contador no Perfil de quantas pessoas você já ajudou a reencontrar o que perderam.
 
 ## Identidade visual
@@ -56,7 +56,7 @@ A logo (`assets/logo-bruscando.png`) aparece só no topo do Mural; o ícone do a
 | Base | Expo SDK 58, React Native 0.88, React 19, TypeScript 6 |
 | Navegação | Expo Router (abas, pilha, rota dinâmica, modais e `Stack.Protected`) |
 | Formulários | React Hook Form + Zod |
-| API | Axios + json-server |
+| Back-end | Supabase (Auth + Postgres + Storage) |
 | Estado global | Context API (`AuthContext` e `ItensContext`) |
 | Sessão | expo-secure-store |
 | Offline | expo-sqlite |
@@ -167,7 +167,7 @@ O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário po
 ├── assets/                   ícone, splash, logo e fotos da apresentação
 ├── docs/                     prints e script das ilustrações
 ├── __tests__/                testes (Jest + React Native Testing Library)
-├── db.json                   dados da API (json-server)
+├── supabase/schema.sql       tabelas, regras de segurança (RLS) e pasta de fotos
 └── eas.json                  configuração do build do APK
 ```
 
@@ -184,6 +184,15 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 ## Melhorias futuras
 
 - Fila offline: publicar sem internet e enviar quando a conexão voltar.
-- Trocar o json-server por um back-end de verdade (Supabase ou Firebase) com upload da foto.
 - Filtro por categoria e ordenação por "mais perto de mim".
 - Modo escuro.
+
+## Versão online (branch `feature/supabase`)
+
+Esta branch troca o json-server pelo **Supabase**: login, banco e fotos ficam na nuvem, então o app funciona sem o computador ligado.
+
+1. Crie um projeto em supabase.com e rode o conteúdo de `supabase/schema.sql` no **SQL Editor**.
+2. Em **Authentication > Providers > Email**, desligue "Confirm email".
+3. Copie `.env_example` para `.env` e preencha a URL e a chave `anon`/publishable (**Project Settings > API**).
+4. `npm install --legacy-peer-deps` e `npx expo start -c`. Crie sua conta pela tela "Criar conta".
+5. Para o APK, coloque a mesma URL e chave em `eas.json` (perfil `preview`) e rode `eas build -p android --profile preview`.

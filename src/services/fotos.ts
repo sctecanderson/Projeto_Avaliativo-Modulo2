@@ -1,26 +1,20 @@
 import * as ImagePicker from "expo-image-picker";
 
-// Foto quadrada e leve (qualidade 0.35) para caber no json-server sem pesar.
+// Foto quadrada e leve. Devolve só o endereço do arquivo no celular;
+// o envio para o Supabase Storage acontece ao salvar.
 const OPCOES = {
   allowsEditing: true,
   aspect: [1, 1] as [number, number],
-  quality: 0.35,
-  base64: true,
+  quality: 0.5,
   mediaTypes: ["images"] as ImagePicker.MediaType[],
 };
 
-function paraDataUrl(resultado: ImagePicker.ImagePickerResult): string | null {
-  const imagem = resultado.assets?.[0];
-
-  if (resultado.canceled || !imagem?.base64) {
-    return null;
-  }
-
-  return `data:image/jpeg;base64,${imagem.base64}`;
+function paraUri(resultado: ImagePicker.ImagePickerResult): string | null {
+  return resultado.canceled ? null : (resultado.assets?.[0]?.uri ?? null);
 }
 
 export async function escolherDaGaleria(): Promise<string | null> {
-  return paraDataUrl(await ImagePicker.launchImageLibraryAsync(OPCOES));
+  return paraUri(await ImagePicker.launchImageLibraryAsync(OPCOES));
 }
 
 export async function tirarComACamera(): Promise<string | null> {
@@ -30,7 +24,7 @@ export async function tirarComACamera(): Promise<string | null> {
     throw new Error("Sem permissão da câmera");
   }
 
-  return paraDataUrl(await ImagePicker.launchCameraAsync(OPCOES));
+  return paraUri(await ImagePicker.launchCameraAsync(OPCOES));
 }
 
 // Foto de um anúncio: só o endereço do arquivo, sem base64.

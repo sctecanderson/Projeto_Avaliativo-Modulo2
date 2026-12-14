@@ -43,6 +43,10 @@ function Rotas() {
             name="login"
             options={{ presentation: "modal", title: "Entrar" }}
           />
+          <Stack.Screen
+            name="cadastro"
+            options={{ presentation: "modal", title: "Criar conta" }}
+          />
         </Stack.Protected>
 
         <Stack.Protected guard={!!usuario}>
