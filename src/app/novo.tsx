@@ -1,12 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useRef, useState } from "react";
+import { Controller, FieldErrors, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   Image,
   ScrollView,
+  ScrollViewInstance,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -52,6 +53,9 @@ export default function Novo() {
   const [tirandoFoto, setTirandoFoto] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erroDeEnvio, setErroDeEnvio] = useState<string | null>(null);
+  const [avisoDoFormulario, setAvisoDoFormulario] = useState<string | null>(null);
+  const rolagem = useRef<ScrollViewInstance>(null);
+  const posicoes = useRef<Record<number, number>>({});
 
   const {
     control,
@@ -62,11 +66,33 @@ export default function Novo() {
     defaultValues: { titulo: "", descricao: "", local: "" },
   });
 
+  // Quando falta algo, a pessoa vê a lista do que falta embaixo (perto do botão)
+  // e a tela rola até o primeiro passo com problema.
+  function aoFalharNaValidacao(erros: FieldErrors<FormularioItem>) {
+    const campos: [keyof FormularioItem, string, number][] = [
+      ["tipo", "se perdeu ou achou", 1],
+      ["titulo", "título", 2],
+      ["descricao", "descrição", 2],
+      ["categoria", "categoria", 3],
+      ["local", "local", 4],
+    ];
+    const comErro = campos.filter(([campo]) => erros[campo]);
+
+    setErroDeEnvio(null);
+    setAvisoDoFormulario(`Falta preencher: ${comErro.map(([, nome]) => nome).join(", ")}.`);
+
+    if (comErro.length > 0) {
+      const y = posicoes.current[comErro[0][2]] ?? 0;
+      rolagem.current?.scrollTo({ y: Math.max(y - 8, 0), animated: true });
+    }
+  }
+
   async function publicar(formulario: FormularioItem) {
     if (!usuario) {
       return;
     }
 
+    setAvisoDoFormulario(null);
     setEnviando(true);
     setErroDeEnvio(null);
 
@@ -108,12 +134,14 @@ export default function Novo() {
   return (
     <View style={estilos.tela}>
       <ScrollView
+        ref={rolagem}
         contentContainerStyle={estilos.conteudo}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <SecaoDoFormulario
           numero={1}
+          aoMedir={(y) => (posicoes.current[1] = y)}
           titulo="O que aconteceu?"
           dica="Escolha uma opção para começar"
         >
@@ -148,6 +176,7 @@ export default function Novo() {
 
         <SecaoDoFormulario
           numero={2}
+          aoMedir={(y) => (posicoes.current[2] = y)}
           titulo="Conte os detalhes"
           dica="Quanto mais claro, mais fácil de reconhecer"
         >
@@ -189,7 +218,12 @@ export default function Novo() {
           />
         </SecaoDoFormulario>
 
-        <SecaoDoFormulario numero={3} titulo="Categoria" dica="O que é o item?">
+        <SecaoDoFormulario
+          numero={3}
+          aoMedir={(y) => (posicoes.current[3] = y)}
+          titulo="Categoria"
+          dica="O que é o item?"
+        >
           <Controller
             control={control}
             name="categoria"
@@ -216,6 +250,7 @@ export default function Novo() {
 
         <SecaoDoFormulario
           numero={4}
+          aoMedir={(y) => (posicoes.current[4] = y)}
           titulo="Onde foi?"
           dica="Digite o lugar e, se quiser, marque no mapa"
         >
@@ -267,6 +302,7 @@ export default function Novo() {
 
         <SecaoDoFormulario
           numero={5}
+          aoMedir={(y) => (posicoes.current[5] = y)}
           titulo="Foto (opcional)"
           dica="Uma foto ajuda muito a reconhecer"
         >
@@ -277,7 +313,8 @@ export default function Novo() {
                 onPress={() => setFoto(null)}
                 accessibilityRole="button"
                 accessibilityLabel="Remover foto"
-                style={estilos.removerFoto}
+                estiloExterno={estilos.removerFoto}
+                style={estilos.botaoRemover}
               >
                 <Ionicons name="trash-outline" size={18} color={cores.textoSobrePrimaria} />
               </ToqueAnimado>
@@ -308,17 +345,22 @@ export default function Novo() {
           </View>
         </SecaoDoFormulario>
 
-        {erroDeEnvio && <Text style={estilos.erroDeEnvio}>{erroDeEnvio}</Text>}
       </ScrollView>
 
       <View style={estilos.rodape}>
+        {(avisoDoFormulario || erroDeEnvio) && (
+          <View style={estilos.avisoDoRodape} accessibilityLiveRegion="polite">
+            <Ionicons name="alert-circle" size={18} color={cores.erro} />
+            <Text style={estilos.textoDoAviso}>{avisoDoFormulario ?? erroDeEnvio}</Text>
+          </View>
+        )}
         {enviando ? (
           <ActivityIndicator size="large" color={cores.primaria} />
         ) : (
           <BotaoAcao
             texto="Publicar no mural"
             icone="paper-plane-outline"
-            onPress={handleSubmit(publicar)}
+            onPress={handleSubmit(publicar, aoFalharNaValidacao)}
           />
         )}
       </View>
@@ -360,6 +402,8 @@ const estilos = StyleSheet.create({
     position: "absolute",
     top: espaco.pequeno,
     right: espaco.pequeno,
+  },
+  botaoRemover: {
     alignItems: "center",
     justifyContent: "center",
     width: 36,
@@ -395,10 +439,19 @@ const estilos = StyleSheet.create({
     color: cores.erro,
     fontSize: 13,
   },
-  erroDeEnvio: {
+  avisoDoRodape: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: espaco.pequeno,
+    marginBottom: espaco.pequeno + 4,
+    padding: espaco.pequeno + 4,
+    borderRadius: raio.medio,
+    backgroundColor: "#FDECEA",
+  },
+  textoDoAviso: {
+    flex: 1,
     color: cores.erro,
-    fontWeight: "600",
-    textAlign: "center",
+    fontWeight: "700",
   },
   rodape: {
     padding: espaco.medio,
