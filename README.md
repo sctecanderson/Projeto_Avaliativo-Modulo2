@@ -29,14 +29,14 @@ Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito indi
 
 ## O que o app faz
 
-- **Mural** com a lista de itens da API, busca por título, descrição ou local (sem diferenciar acentos) e filtro Todos / Perdidos / Achados. Itens resolvidos ficam apagados no fim da lista.
+- **Mural** com a lista de itens do Supabase, busca por título, descrição ou local (sem diferenciar acentos) e filtro Todos / Perdidos / Achados. Itens resolvidos ficam apagados no fim da lista.
 - **Detalhe** com foto (ou ícone da categoria), selos, descrição, local, data, quem publicou e um mapa pequeno com o ponto.
 - **WhatsApp:** o botão **"É meu!"** (item achado) ou **"Eu achei!"** (item perdido) abre a conversa com a mensagem pronta. Também dá para **compartilhar** o anúncio.
 - **Mapa do bairro** com um alfinete por item aberto que tenha coordenada (verde = achado, vermelho = perdido). Tocar no balão abre o detalhe.
-- **Login** com sessão guardada no aparelho: ao reabrir o app a pessoa continua logada.
+- **Cadastro e login** pelo Supabase Auth, com sessão guardada no aparelho: ao reabrir o app a pessoa continua logada.
 - **Publicar** (só logado) em cinco passos: Perdi/Achei, título e descrição (com contador), categoria em grade de cartões com ícone, local (com GPS opcional) e foto pela câmera ou galeria. O formulário é validado e, se faltar algo, um aviso perto do botão diz o que é e a tela rola até o campo.
 - **Perfil** com avatar, números (publicados, abertos, resolvidos) e **Meus anúncios** em cartões grandes com a foto de fundo.
-- **Só quem publicou** pode marcar o anúncio como resolvido ou apagá-lo.
+- **Só quem publicou** pode editar o anúncio, marcar como resolvido ou apagá-lo.
 - **Modo offline:** sem internet, o mural mostra a última lista salva no aparelho, com um aviso.
 - **Apresentação de boas-vindas** na primeira vez que o app abre: slides em tela cheia com animação, botão "Pular" e "Começar". Dá para rever pelo Perfil, em "Rever apresentação".
 - **Carrossel de fotos no topo do Mural**, acima da busca: 4 fotos de Brusque que passam sozinhas ou arrastadas (a última, "Ajude o bairro", abre a tela de publicar) e uma linha com os números reais do bairro (itens abertos e itens que já voltaram pra casa). A logo fica no topo e some ao rolar.
@@ -58,7 +58,8 @@ A logo (`assets/logo-bruscando.png`) aparece só no topo do Mural; o ícone do a
 | Formulários | React Hook Form + Zod |
 | Back-end | Supabase (Auth + Postgres + Storage) |
 | Estado global | Context API (`AuthContext` e `ItensContext`) |
-| Sessão | expo-secure-store |
+| Sessão | AsyncStorage (sessão do Supabase Auth) |
+| Preferências | expo-secure-store |
 | Offline | expo-sqlite |
 | Recursos nativos | expo-camera, expo-image-picker, expo-location, react-native-webview (mapa com OpenStreetMap e Leaflet), expo-linear-gradient, `Linking` e `Share` |
 | Animação e vibração | Reanimated (toque com mola, entrada dos cartões, skeleton), `Animated` (apresentação, celebração) e expo-haptics |
@@ -67,7 +68,7 @@ A logo (`assets/logo-bruscando.png`) aparece só no topo do Mural; o ícone do a
 
 ## Como executar
 
-Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular Android e o computador e o celular **na mesma rede Wi-Fi**.
+Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular Android e o computador e o celular **na mesma rede Wi-Fi**. Os dados ficam no **Supabase**, na nuvem: não há API para ligar no computador.
 
 1. Clone o repositório e instale as dependências:
 
@@ -77,42 +78,30 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
    npm install --legacy-peer-deps
    ```
 
-2. Crie o arquivo `.env` a partir do exemplo e coloque o **IP do seu computador** (no Windows, veja o "Endereço IPv4" com `ipconfig`):
+2. Crie o arquivo `.env` a partir do exemplo e preencha a URL e a chave pública (`anon`/publishable) do projeto no Supabase. O perfil `preview` do `eas.json` já traz os dois valores usados neste projeto.
 
    ```bash
    cp .env_example .env
    ```
 
-   ```
-   EXPO_PUBLIC_API_URL=http://192.168.0.15:3000
-   ```
-
-3. Em um terminal, suba a API (json-server). Deixe-o aberto:
-
-   ```bash
-   npm run api
-   ```
-
-   Confira no navegador do celular se `http://SEU_IP:3000/itens` abre.
-
-4. Em outro terminal, inicie o app e leia o QR Code com o Expo Go:
+3. Inicie o app e leia o QR Code com o Expo Go:
 
    ```bash
    npx expo start -c
    ```
 
-### Login de teste
+4. No app, toque em **Criar conta** e cadastre-se.
 
-| Usuário | E-mail | Senha |
-|---|---|---|
-| Ana | `ana@bruscando.app` | `123456` |
-| Bruno | `bruno@bruscando.app` | `123456` |
-| Carla | `carla@bruscando.app` | `123456` |
+### Usar o seu próprio Supabase (opcional)
 
-### Problemas comuns no Windows
+1. Crie um projeto em [supabase.com](https://supabase.com) e rode o conteúdo de `supabase/schema.sql` no **SQL Editor**.
+2. Em **Authentication > Providers > Email**, desligue "Confirm email".
+3. Coloque a URL e a chave pública no `.env` e no `eas.json`. Nunca use a chave `service_role` no app.
 
-- **"a execução de scripts foi desabilitada" ao rodar `npm` ou `npx`:** rode uma vez `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
-- **O mural mostra "Não foi possível carregar o mural":** o celular não alcançou a API. Confira o IP no `.env`, reinicie o Expo com `npx expo start -c` e libere a porta 3000 no Firewall do Windows.
+### Problemas comuns
+
+- **"a execução de scripts foi desabilitada" ao rodar `npm` ou `npx` no Windows:** rode uma vez `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+- **O mural não carrega:** confira a internet do celular e o `.env`, e reinicie com `npx expo start -c`. No plano grátis, o Supabase pausa projetos sem uso; restaure pelo painel.
 
 ## Testes
 
@@ -120,14 +109,12 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
-
-_(Adicionar aqui um print do resultado do `npm test` no terminal.)_
+São **69 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, a validação do formulário, a montagem do anúncio, o login, a regra de dono, as chamadas ao banco (editar, resolver e apagar), o envio de fotos, a página do mapa, as estatísticas do Perfil e alguns componentes.
 
 ## Como testar o modo offline
 
-1. Abra o app com a API ligada e deixe o mural carregar.
-2. Pare a API (Ctrl + C no terminal do `npm run api`).
+1. Abra o app com internet e deixe o mural carregar.
+2. Ative o modo avião no celular (no APK, ou com o app já carregado no Expo Go).
 3. Puxe o mural para baixo para atualizar. Os itens continuam na tela, com o aviso "Você está offline. Mostrando o mural salvo."
 
 ## Gerar o APK (opcional)
@@ -151,12 +138,13 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 │   │   ├── (tabs)/           abas: Mural, Mapa e Perfil
 │   │   ├── item/[id].tsx     detalhe (rota dinâmica)
 │   │   ├── novo.tsx          publicar (só logado)
-│   │   └── login.tsx         login
-│   ├── components/           CartaoItem, CartaoGrande, BotaoAcao, Chip, CampoTexto, SecaoDoFormulario, Avatar, ToqueAnimado...
+│   │   ├── login.tsx         entrar
+│   │   └── cadastro.tsx      criar conta
+│   ├── components/           CartaoItem, CartaoGrande, BotaoAcao, Chip, CampoTexto, MapaAberto, SecaoDoFormulario, Avatar, ToqueAnimado...
 │   ├── contexts/             AuthContext e ItensContext
 │   ├── hooks/                useLocalizacao, useIrParaPublicar
 │   ├── schemas/              item.ts (Zod)
-│   ├── services/             api, itens, auth, sessao, cache (SQLite), fotos e contato
+│   ├── services/             supabase, itens, auth, armazenamento, cache (SQLite), fotos e contato
 │   ├── theme/                tema.ts (cores, sombras, espaços e raios)
 │   ├── types/                Item e Usuario
 │   └── utils/                funções puras (filtros, WhatsApp, mapa, permissões...)
@@ -167,13 +155,13 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 └── eas.json                  configuração do build do APK
 ```
 
-As telas não chamam o Axios diretamente: elas usam as funções de `services/`. A lógica que dá para testar fica em `utils/`, em funções puras.
+As telas não chamam o Supabase diretamente: elas usam as funções de `services/`. A lógica que dá para testar fica em `utils/`, em funções puras.
 
 ## Organização do Git
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo`, `feature/banner-com-fotos` e `feature/ui-v2`. Ajustes pequenos ficaram em branches `fix/`, `docs/` e `chore/`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo`, `feature/banner-com-fotos`, `feature/ui-v2`, `feature/card-perfil-cinza` e `feature/supabase`. Ajustes pequenos ficaram em branches `fix/`, `docs/` e `chore/`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
@@ -182,13 +170,3 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 - Fila offline: publicar sem internet e enviar quando a conexão voltar.
 - Filtro por categoria e ordenação por "mais perto de mim".
 - Modo escuro.
-
-## Versão online (branch `feature/supabase`)
-
-Esta branch troca o json-server pelo **Supabase**: login, banco e fotos ficam na nuvem, então o app funciona sem o computador ligado.
-
-1. Crie um projeto em supabase.com e rode o conteúdo de `supabase/schema.sql` no **SQL Editor**.
-2. Em **Authentication > Providers > Email**, desligue "Confirm email".
-3. Copie `.env_example` para `.env` e preencha a URL e a chave `anon`/publishable (**Project Settings > API**).
-4. `npm install --legacy-peer-deps` e `npx expo start -c`. Crie sua conta pela tela "Criar conta".
-5. Para o APK, coloque a mesma URL e chave em `eas.json` (perfil `preview`) e rode `eas build -p android --profile preview`.
