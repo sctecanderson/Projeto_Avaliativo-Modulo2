@@ -9,6 +9,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
 import BotaoAcao from "../components/BotaoAcao";
@@ -29,11 +30,19 @@ import { CATEGORIAS } from "../types";
 import { ICONE_DA_CATEGORIA } from "../utils/categorias";
 import { montarNovoItem } from "../utils/novoItem";
 
+const ESPACO_DA_GRADE = espaco.pequeno + 2;
+
 const MENSAGEM_DE_FALHA_AO_PUBLICAR =
   "Não foi possível publicar. Verifique a conexão e tente de novo.";
 
 export default function Novo() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  // 3 cartões por linha: largura da tela menos as margens da tela e do cartão
+  // do passo, dividida em 3 com o espaço entre eles. Em pixels exatos.
+  const larguraDaCelula = Math.floor(
+    (width - espaco.medio * 2 - (espaco.medio + 2) * 2 - ESPACO_DA_GRADE * 2) / 3,
+  );
   const { usuario } = useAuth();
   const { recarregar } = useItens();
   const { coordenada, buscando, aviso, marcarLocalizacao, removerLocalizacao } =
@@ -187,7 +196,7 @@ export default function Novo() {
             render={({ field: { value, onChange } }) => (
               <View style={estilos.grade}>
                 {CATEGORIAS.map((categoria) => (
-                  <View key={categoria} style={estilos.celula}>
+                  <View key={categoria} style={{ width: larguraDaCelula }}>
                     <CartaoDeEscolha
                       icone={ICONE_DA_CATEGORIA[categoria]}
                       titulo={categoria}
@@ -337,10 +346,7 @@ const estilos = StyleSheet.create({
   grade: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: espaco.pequeno + 2,
-  },
-  celula: {
-    width: "31.5%",
+    gap: ESPACO_DA_GRADE,
   },
   campoGrande: {
     minHeight: 96,
