@@ -10,7 +10,6 @@ import {
 } from "react-native";
 import BotaoAcao from "../components/BotaoAcao";
 import CampoTexto from "../components/CampoTexto";
-import MarcaBruscando from "../components/MarcaBruscando";
 import { useAuth } from "../contexts/AuthContext";
 import { ErroDeCredenciais } from "../services/auth";
 import { cores, espaco } from "../theme/tema";
@@ -57,7 +56,7 @@ export default function Login() {
           resizeMode="contain"
           accessibilityIgnoresInvertColors
         />
-        <MarcaBruscando altura={52} />
+        <Text style={estilos.titulo}>Bruscando</Text>
         <Text style={estilos.subtitulo}>
           Perdeu? Bruscando, volta pra você.{"\n"}Entre para publicar achados e perdidos do seu bairro.
         </Text>

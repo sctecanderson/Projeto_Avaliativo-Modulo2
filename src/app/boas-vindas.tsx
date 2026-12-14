@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useRef, useState } from "react";
 import {
   Animated,
@@ -13,7 +14,6 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BotaoAcao from "../components/BotaoAcao";
-import MarcaBruscando from "../components/MarcaBruscando";
 import { useBoasVindas } from "../contexts/BoasVindasContext";
 import { cores, espaco, raio } from "../theme/tema";
 import { SLIDES_DE_BOAS_VINDAS } from "../utils/slidesBoasVindas";
@@ -45,11 +45,11 @@ export default function BoasVindas() {
     <View style={[estilos.tela, { paddingTop: margens.top, paddingBottom: margens.bottom }]}>
       <View style={estilos.topo}>
         <View style={estilos.marca}>
-          <MarcaBruscando altura={34} />
+          <Ionicons name="location" size={22} color={cores.destaque} />
+          <Text style={estilos.nomeDaMarca}>Bruscando</Text>
         </View>
         {!ehOUltimo && (
           <Pressable
-            style={estilos.pularArea}
             onPress={concluir}
             accessibilityRole="button"
             accessibilityLabel="Pular apresentação"
@@ -160,18 +160,21 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.primaria,
   },
   topo: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
     paddingHorizontal: espaco.grande,
     paddingVertical: espaco.medio,
   },
   marca: {
-    overflow: "hidden",
-    borderRadius: raio.medio,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
   },
-  pularArea: {
-    position: "absolute",
-    right: espaco.grande,
+  nomeDaMarca: {
+    color: cores.textoSobrePrimaria,
+    fontSize: 20,
+    fontWeight: "800",
   },
   pular: {
     color: cores.textoSobrePrimaria,

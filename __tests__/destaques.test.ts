@@ -1,6 +1,6 @@
 import type { Item } from "../src/types";
 import {
-  montarDestaques,
+  resumoDoBairro,
   textoDoMovimento,
   textoDosResolvidos,
 } from "../src/utils/destaques";
@@ -43,23 +43,21 @@ describe("textoDosResolvidos", () => {
   });
 });
 
-describe("montarDestaques", () => {
-  test("usa só itens abertos no movimento e conta os resolvidos à parte", () => {
+describe("resumoDoBairro", () => {
+  test("junta o movimento dos itens abertos com os resolvidos", () => {
     const itens = [
       criarItem({ id: "1", tipo: "perdido" }),
       criarItem({ id: "2", tipo: "achado" }),
       criarItem({ id: "3", tipo: "achado", status: "resolvido" }),
     ];
 
-    const destaques = montarDestaques(itens);
+    const resumo = resumoDoBairro(itens);
 
-    expect(destaques.find((d) => d.id === "movimento")?.texto).toContain("1 perdido e 1 achado");
-    expect(destaques.find((d) => d.id === "voltou")?.texto).toContain("1 item já voltou");
+    expect(resumo).toContain("1 perdido e 1 achado");
+    expect(resumo).toContain("1 item já voltou");
   });
 
-  test("o último banner convida a publicar", () => {
-    const destaques = montarDestaques([]);
-
-    expect(destaques[destaques.length - 1].acao).toBe("publicar");
+  test("convida a publicar quando a lista está vazia", () => {
+    expect(resumoDoBairro([])).toContain("Seja a primeira pessoa a publicar");
   });
 });
