@@ -40,7 +40,7 @@ Salve os prints em `docs/prints/` e troque este bloco pelas imagens.
 
 ## Identidade visual
 
-A paleta vem do brasão de Brusque: verde do escudo (`#006C30`), amarelo da coroa (`#FCE400`), vermelho da fita para itens perdidos (`#C0000C`) e prata. Todas as cores ficam em `src/theme/tema.ts`. O ícone e o splash são próprios (alfinete com lupa) e usam apenas essas cores.
+A paleta é calma e harmônica: um verde profundo como cor da marca (`#117A4D`, vindo da logo), verde-menta bem claro nos destaques suaves, neutros frios no fundo e um vermelho suave (`#D8434B`) só para itens perdidos. Todas as cores ficam em `src/theme/tema.ts`. O ícone e o splash vêm da logo oficial.
 
 ## Tecnologias
 
@@ -113,7 +113,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **55 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
+São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -168,7 +168,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo` e `feature/banner-com-fotos`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo`, `feature/banner-com-fotos` e `feature/ui-v2`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
@@ -213,3 +213,11 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 - O **carrossel do topo do Mural** passou a usar as mesmas 4 fotos de Brusque da apresentação, passando sozinhas ou arrastadas. A última ("Ajude o bairro") abre a tela de publicar. Embaixo fica uma linha pequena com os números do bairro (itens abertos e itens que já voltaram pra casa).
 - A **logo oficial** (`assets/logo-bruscando.png`, fundo transparente) aparece só no cabeçalho do **Mural**, à esquerda. As outras telas usam título simples.
 - Novo ícone do app e da splash, a partir do ícone 3D oficial (`docs/logo-bruscando.png` guarda a logo completa).
+
+## UI v2 (feature/ui-v2)
+
+- **Paleta nova e mais calma**: o amarelo forte saiu; a marca é um verde profundo, os destaques são verde-menta e o vermelho aparece só para o que foi perdido.
+- **Cabeçalhos que sobem com a rolagem**: no Mural, a logo (PNG sem fundo) fica no topo da lista e some ao deslizar. Mapa e Perfil também têm o título dentro da tela, sem tarja fixa. As telas de Detalhe, Publicar e Login usam um cabeçalho leve, sem tarja de cor.
+- **Botão de voltar** redondo no canto esquerdo (Mapa, Perfil, Detalhe, Publicar e Login).
+- **Foto do perfil**: toque no avatar para tirar uma foto, escolher da galeria ou remover. A foto fica no servidor (json-server), não na sessão.
+- **Publicar redesenhado**: cinco passos em cartões numerados, escolha Perdi/Achei com ícones, categorias em grade de cartões com ícone, campos com ícone, contador de caracteres, foto por câmera ou galeria e botão fixo "Publicar no mural".

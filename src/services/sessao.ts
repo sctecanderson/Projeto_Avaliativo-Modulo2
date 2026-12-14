@@ -3,8 +3,14 @@ import type { Usuario } from "../types";
 
 const CHAVE_DA_SESSAO = "bruscando_sessao";
 
+// O SecureStore guarda poucos KB por chave, então a foto (grande) fica de fora.
+export function semFoto(usuario: Usuario): Usuario {
+  const { foto: _foto, ...resto } = usuario;
+  return resto;
+}
+
 export async function guardarSessao(usuario: Usuario) {
-  await SecureStore.setItemAsync(CHAVE_DA_SESSAO, JSON.stringify(usuario));
+  await SecureStore.setItemAsync(CHAVE_DA_SESSAO, JSON.stringify(semFoto(usuario)));
 }
 
 export async function lerSessao(): Promise<Usuario | null> {

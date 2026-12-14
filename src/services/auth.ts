@@ -29,3 +29,17 @@ export async function autenticar(
   const { senha: _senha, ...usuario } = encontrado;
   return usuario;
 }
+
+// Guarda (ou remove, com null) a foto do perfil no servidor.
+export async function salvarFotoDoPerfil(
+  usuarioId: string,
+  foto: string | null,
+): Promise<void> {
+  await api.patch(`/usuarios/${usuarioId}`, { foto });
+}
+
+// Busca só a foto de quem já está logado (ela não fica na sessão, que é pequena).
+export async function buscarFotoDoPerfil(usuarioId: string): Promise<string | undefined> {
+  const resposta = await api.get<{ foto?: string | null }>(`/usuarios/${usuarioId}`);
+  return resposta.data.foto ?? undefined;
+}

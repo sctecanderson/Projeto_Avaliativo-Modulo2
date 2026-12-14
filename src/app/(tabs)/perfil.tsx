@@ -2,23 +2,25 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import BotaoAcao from "../../components/BotaoAcao";
 import CartaoGrande from "../../components/CartaoGrande";
+import Avatar from "../../components/Avatar";
 import CabecalhoDaTela from "../../components/CabecalhoDaTela";
 import LinhaDeMenu from "../../components/LinhaDeMenu";
 import { useAuth } from "../../contexts/AuthContext";
 import { useBoasVindas } from "../../contexts/BoasVindasContext";
 import { useItens } from "../../contexts/ItensContext";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
-import { iniciais } from "../../utils/usuario";
+import { escolherDaGaleria, tirarComACamera } from "../../services/fotos";
 import { cores, espaco, raio, sombra } from "../../theme/tema";
 import { contarResolvidos, mensagemDeAjuda } from "../../utils/estatisticas";
 import { itensDoUsuario, ordenarItens } from "../../utils/filtros";
 
 export default function Perfil() {
   const router = useRouter();
-  const { usuario, carregandoSessao, sair, definirDestinoAposLogin } = useAuth();
+  const { usuario, carregandoSessao, sair, definirDestinoAposLogin, atualizarFoto } =
+    useAuth();
   const { itens } = useItens();
   const { rever } = useBoasVindas();
   const irParaPublicar = useIrParaPublicar();
@@ -67,6 +69,41 @@ export default function Perfil() {
 
   const abertos = meusAnuncios.length - resolvidos;
 
+  async function aplicarFoto(obter: () => Promise<string | null>) {
+    try {
+      const foto = await obter();
+
+      if (foto) {
+        await atualizarFoto(foto);
+      }
+    } catch {
+      Alert.alert(
+        "Foto do perfil",
+        "Não foi possível trocar a foto. Confira a permissão e a conexão e tente de novo.",
+      );
+    }
+  }
+
+  function trocarFoto() {
+    Alert.alert("Foto do perfil", "De onde vem a nova foto?", [
+      { text: "Tirar agora", onPress: () => aplicarFoto(tirarComACamera) },
+      { text: "Escolher da galeria", onPress: () => aplicarFoto(escolherDaGaleria) },
+      ...(usuario?.foto
+        ? [
+            {
+              text: "Remover foto",
+              style: "destructive" as const,
+              onPress: () => aplicarFoto(async () => {
+                await atualizarFoto(null);
+                return null;
+              }),
+            },
+          ]
+        : []),
+      { text: "Cancelar", style: "cancel" as const },
+    ]);
+  }
+
   return (
     <View style={estilos.tela}>
       <FlatList
@@ -89,9 +126,12 @@ export default function Perfil() {
               end={{ x: 1, y: 1 }}
               style={estilos.cartaoDoUsuario}
             >
-              <View style={estilos.avatar}>
-                <Text style={estilos.iniciais}>{iniciais(usuario.nome)}</Text>
-              </View>
+              <Avatar
+                nome={usuario.nome}
+                foto={usuario.foto}
+                tamanho={72}
+                aoEditar={trocarFoto}
+              />
               <View style={estilos.dadosDoUsuario}>
                 <Text style={estilos.nome}>{usuario.nome}</Text>
                 <Text style={estilos.email}>{usuario.email}</Text>
@@ -195,21 +235,6 @@ const estilos = StyleSheet.create({
     padding: espaco.medio + 4,
     borderRadius: raio.grande,
     ...sombra.suave,
-  },
-  avatar: {
-    alignItems: "center",
-    justifyContent: "center",
-    width: 60,
-    height: 60,
-    borderRadius: raio.pilula,
-    borderWidth: 3,
-    borderColor: cores.destaque,
-    backgroundColor: "rgba(255,255,255,0.15)",
-  },
-  iniciais: {
-    color: cores.textoSobrePrimaria,
-    fontSize: 22,
-    fontWeight: "800",
   },
   dadosDoUsuario: {
     flex: 1,

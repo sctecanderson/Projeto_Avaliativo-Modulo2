@@ -41,4 +41,6 @@ export type Usuario = {
   nome: string;
   email: string;
   whatsapp: string;
+  // Foto do perfil em data URL (base64). Fica no servidor, não na sessão.
+  foto?: string;
 };

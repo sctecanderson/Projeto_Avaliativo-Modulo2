@@ -14,15 +14,19 @@ import {
 import BotaoAcao from "../components/BotaoAcao";
 import CameraFoto from "../components/CameraFoto";
 import CampoTexto from "../components/CampoTexto";
-import Chip from "../components/Chip";
+import CartaoDeEscolha from "../components/CartaoDeEscolha";
+import SecaoDoFormulario from "../components/SecaoDoFormulario";
+import ToqueAnimado from "../components/ToqueAnimado";
 import { useAuth } from "../contexts/AuthContext";
 import { useItens } from "../contexts/ItensContext";
 import { useLocalizacao } from "../hooks/useLocalizacao";
 import { FormularioItem, itemSchema } from "../schemas/item";
+import { escolherFotoDoItem } from "../services/fotos";
 import { criarItem } from "../services/itens";
 import { vibrarSucesso } from "../services/vibracao";
-import { cores, espaco, raio } from "../theme/tema";
+import { cores, espaco, raio, sombra } from "../theme/tema";
 import { CATEGORIAS } from "../types";
+import { ICONE_DA_CATEGORIA } from "../utils/categorias";
 import { montarNovoItem } from "../utils/novoItem";
 
 const MENSAGEM_DE_FALHA_AO_PUBLICAR =
@@ -68,6 +72,18 @@ export default function Novo() {
     }
   }
 
+  async function escolherFoto() {
+    try {
+      const uri = await escolherFotoDoItem();
+
+      if (uri) {
+        setFoto(uri);
+      }
+    } catch {
+      setErroDeEnvio("Não foi possível abrir a galeria.");
+    }
+  }
+
   if (tirandoFoto) {
     return (
       <CameraFoto
@@ -81,161 +97,223 @@ export default function Novo() {
   }
 
   return (
-    <ScrollView
-      style={estilos.tela}
-      contentContainerStyle={estilos.conteudo}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={estilos.rotulo}>O que aconteceu?</Text>
-      <Controller
-        control={control}
-        name="tipo"
-        render={({ field: { value, onChange } }) => (
-          <View style={estilos.linhaDeChips}>
-            <Chip texto="Perdi" ativo={value === "perdido"} onPress={() => onChange("perdido")} />
-            <Chip texto="Achei" ativo={value === "achado"} onPress={() => onChange("achado")} />
-          </View>
-        )}
-      />
-      {errors.tipo && <Text style={estilos.erro}>{errors.tipo.message}</Text>}
-
-      <Controller
-        control={control}
-        name="titulo"
-        render={({ field: { value, onChange, onBlur } }) => (
-          <CampoTexto
-            rotulo="Título"
-            value={value}
-            onChangeText={onChange}
-            onBlur={onBlur}
-            placeholder="Ex.: Chave com chaveiro azul"
-            erro={errors.titulo?.message}
+    <View style={estilos.tela}>
+      <ScrollView
+        contentContainerStyle={estilos.conteudo}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <SecaoDoFormulario
+          numero={1}
+          titulo="O que aconteceu?"
+          dica="Escolha uma opção para começar"
+        >
+          <Controller
+            control={control}
+            name="tipo"
+            render={({ field: { value, onChange } }) => (
+              <View style={estilos.linhaDeEscolhas}>
+                <CartaoDeEscolha
+                  tamanho="grande"
+                  icone="sad-outline"
+                  titulo="Perdi"
+                  subtitulo="Quero reencontrar"
+                  cor={cores.perdido}
+                  ativo={value === "perdido"}
+                  onPress={() => onChange("perdido")}
+                />
+                <CartaoDeEscolha
+                  tamanho="grande"
+                  icone="happy-outline"
+                  titulo="Achei"
+                  subtitulo="Quero devolver"
+                  cor={cores.achado}
+                  ativo={value === "achado"}
+                  onPress={() => onChange("achado")}
+                />
+              </View>
+            )}
           />
-        )}
-      />
+          {errors.tipo && <Text style={estilos.erro}>{errors.tipo.message}</Text>}
+        </SecaoDoFormulario>
 
-      <Controller
-        control={control}
-        name="descricao"
-        render={({ field: { value, onChange, onBlur } }) => (
-          <CampoTexto
-            rotulo="Descrição"
-            value={value}
-            onChangeText={onChange}
-            onBlur={onBlur}
-            placeholder="Cor, tamanho, marcas, onde estava..."
-            multiline
-            numberOfLines={4}
-            textAlignVertical="top"
-            style={estilos.campoGrande}
-            erro={errors.descricao?.message}
-          />
-        )}
-      />
-
-      <Text style={estilos.rotulo}>Categoria</Text>
-      <Controller
-        control={control}
-        name="categoria"
-        render={({ field: { value, onChange } }) => (
-          <View style={estilos.linhaDeChips}>
-            {CATEGORIAS.map((categoria) => (
-              <Chip
-                key={categoria}
-                texto={categoria}
-                ativo={value === categoria}
-                onPress={() => onChange(categoria)}
+        <SecaoDoFormulario
+          numero={2}
+          titulo="Conte os detalhes"
+          dica="Quanto mais claro, mais fácil de reconhecer"
+        >
+          <Controller
+            control={control}
+            name="titulo"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <CampoTexto
+                rotulo="Título"
+                icone="pricetag-outline"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                limite={50}
+                placeholder="Ex.: Chave com chaveiro azul"
+                erro={errors.titulo?.message}
               />
-            ))}
-          </View>
-        )}
-      />
-      {errors.categoria && (
-        <Text style={estilos.erro}>{errors.categoria.message}</Text>
-      )}
-
-      <Controller
-        control={control}
-        name="local"
-        render={({ field: { value, onChange, onBlur } }) => (
-          <CampoTexto
-            rotulo="Onde?"
-            value={value}
-            onChangeText={onChange}
-            onBlur={onBlur}
-            placeholder="Ex.: Praça Barão de Schneeburg, Centro"
-            erro={errors.local?.message}
+            )}
           />
-        )}
-      />
+          <Controller
+            control={control}
+            name="descricao"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <CampoTexto
+                rotulo="Descrição"
+                icone="document-text-outline"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                limite={300}
+                placeholder="Cor, tamanho, marcas, onde estava..."
+                multiline
+                numberOfLines={4}
+                textAlignVertical="top"
+                style={estilos.campoGrande}
+                erro={errors.descricao?.message}
+              />
+            )}
+          />
+        </SecaoDoFormulario>
 
-      <View style={estilos.bloco}>
-        <Text style={estilos.rotulo}>Foto (opcional)</Text>
-        {foto ? (
-          <>
-            <Image source={{ uri: foto }} style={estilos.miniatura} />
+        <SecaoDoFormulario numero={3} titulo="Categoria" dica="O que é o item?">
+          <Controller
+            control={control}
+            name="categoria"
+            render={({ field: { value, onChange } }) => (
+              <View style={estilos.grade}>
+                {CATEGORIAS.map((categoria) => (
+                  <View key={categoria} style={estilos.celula}>
+                    <CartaoDeEscolha
+                      icone={ICONE_DA_CATEGORIA[categoria]}
+                      titulo={categoria}
+                      cor={cores.primaria}
+                      ativo={value === categoria}
+                      onPress={() => onChange(categoria)}
+                    />
+                  </View>
+                ))}
+              </View>
+            )}
+          />
+          {errors.categoria && (
+            <Text style={estilos.erro}>{errors.categoria.message}</Text>
+          )}
+        </SecaoDoFormulario>
+
+        <SecaoDoFormulario
+          numero={4}
+          titulo="Onde foi?"
+          dica="Digite o lugar e, se quiser, marque no mapa"
+        >
+          <Controller
+            control={control}
+            name="local"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <CampoTexto
+                rotulo="Local"
+                icone="location-outline"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                placeholder="Ex.: Praça Barão de Schneeburg, Centro"
+                erro={errors.local?.message}
+              />
+            )}
+          />
+
+          {coordenada && (
+            <View style={estilos.localizacaoMarcada}>
+              <Ionicons name="checkmark-circle" size={20} color={cores.achado} />
+              <Text style={estilos.textoDaLocalizacao}>
+                Marcado no mapa ({coordenada.latitude.toFixed(4)},{" "}
+                {coordenada.longitude.toFixed(4)})
+              </Text>
+            </View>
+          )}
+          {aviso && <Text style={estilos.erro}>{aviso}</Text>}
+          {buscando ? (
+            <ActivityIndicator color={cores.primaria} />
+          ) : coordenada ? (
             <BotaoAcao
-              texto="Remover foto"
-              icone="trash-outline"
+              texto="Remover do mapa"
+              icone="close-circle-outline"
               variante="contorno"
               cor={cores.erro}
-              onPress={() => setFoto(null)}
+              onPress={removerLocalizacao}
             />
-          </>
-        ) : (
-          <BotaoAcao
-            texto="Tirar foto"
-            icone="camera-outline"
-            variante="contorno"
-            onPress={() => setTirandoFoto(true)}
-          />
-        )}
-      </View>
+          ) : (
+            <BotaoAcao
+              texto="Marcar minha localização"
+              icone="locate-outline"
+              variante="contorno"
+              onPress={marcarLocalizacao}
+            />
+          )}
+        </SecaoDoFormulario>
 
-      <View style={estilos.bloco}>
-        <Text style={estilos.rotulo}>Localização (opcional)</Text>
-        {coordenada && (
-          <View style={estilos.localizacaoMarcada}>
-            <Ionicons name="checkmark-circle" size={20} color={cores.achado} />
-            <Text style={estilos.textoDaLocalizacao}>
-              Localização marcada ({coordenada.latitude.toFixed(5)},{" "}
-              {coordenada.longitude.toFixed(5)})
-            </Text>
+        <SecaoDoFormulario
+          numero={5}
+          titulo="Foto (opcional)"
+          dica="Uma foto ajuda muito a reconhecer"
+        >
+          {foto ? (
+            <View>
+              <Image source={{ uri: foto }} style={estilos.miniatura} />
+              <ToqueAnimado
+                onPress={() => setFoto(null)}
+                accessibilityRole="button"
+                accessibilityLabel="Remover foto"
+                style={estilos.removerFoto}
+              >
+                <Ionicons name="trash-outline" size={18} color={cores.textoSobrePrimaria} />
+              </ToqueAnimado>
+            </View>
+          ) : (
+            <View style={estilos.semFoto}>
+              <Ionicons name="image-outline" size={40} color={cores.prata} />
+              <Text style={estilos.textoSemFoto}>Nenhuma foto ainda</Text>
+            </View>
+          )}
+          <View style={estilos.linhaDeEscolhas}>
+            <View style={estilos.metade}>
+              <BotaoAcao
+                texto="Câmera"
+                icone="camera-outline"
+                variante="contorno"
+                onPress={() => setTirandoFoto(true)}
+              />
+            </View>
+            <View style={estilos.metade}>
+              <BotaoAcao
+                texto="Galeria"
+                icone="images-outline"
+                variante="contorno"
+                onPress={escolherFoto}
+              />
+            </View>
           </View>
-        )}
-        {aviso && <Text style={estilos.erro}>{aviso}</Text>}
-        {buscando ? (
-          <ActivityIndicator color={cores.primaria} />
-        ) : coordenada ? (
-          <BotaoAcao
-            texto="Remover localização"
-            icone="close-circle-outline"
-            variante="contorno"
-            cor={cores.erro}
-            onPress={removerLocalizacao}
-          />
+        </SecaoDoFormulario>
+
+        {erroDeEnvio && <Text style={estilos.erroDeEnvio}>{erroDeEnvio}</Text>}
+      </ScrollView>
+
+      <View style={estilos.rodape}>
+        {enviando ? (
+          <ActivityIndicator size="large" color={cores.primaria} />
         ) : (
           <BotaoAcao
-            texto="Usar minha localização"
-            icone="locate-outline"
-            variante="contorno"
-            onPress={marcarLocalizacao}
+            texto="Publicar no mural"
+            icone="paper-plane-outline"
+            onPress={handleSubmit(publicar)}
           />
         )}
       </View>
-
-      {erroDeEnvio && <Text style={estilos.erroDeEnvio}>{erroDeEnvio}</Text>}
-
-      {enviando ? (
-        <ActivityIndicator size="large" color={cores.primaria} />
-      ) : (
-        <BotaoAcao
-          texto="Publicar"
-          icone="paper-plane-outline"
-          onPress={handleSubmit(publicar)}
-        />
-      )}
-    </ScrollView>
+    </View>
   );
 }
 
@@ -247,32 +325,56 @@ const estilos = StyleSheet.create({
   conteudo: {
     gap: espaco.medio,
     padding: espaco.medio,
-    paddingBottom: espaco.grande * 2,
+    paddingBottom: espaco.grande,
   },
-  rotulo: {
-    color: cores.texto,
-    fontWeight: "700",
+  linhaDeEscolhas: {
+    flexDirection: "row",
+    gap: espaco.pequeno + 4,
   },
-  linhaDeChips: {
+  metade: {
+    flex: 1,
+  },
+  grade: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: espaco.pequeno,
+    gap: espaco.pequeno + 2,
+  },
+  celula: {
+    width: "31.5%",
   },
   campoGrande: {
-    minHeight: 100,
-  },
-  bloco: {
-    gap: espaco.pequeno,
-    padding: espaco.medio,
-    borderRadius: raio.medio,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    backgroundColor: cores.superficie,
+    minHeight: 96,
   },
   miniatura: {
     width: "100%",
-    height: 180,
-    borderRadius: raio.pequeno,
+    height: 190,
+    borderRadius: raio.medio,
+  },
+  removerFoto: {
+    position: "absolute",
+    top: espaco.pequeno,
+    right: espaco.pequeno,
+    alignItems: "center",
+    justifyContent: "center",
+    width: 36,
+    height: 36,
+    borderRadius: raio.pilula,
+    backgroundColor: "rgba(0,0,0,0.55)",
+  },
+  semFoto: {
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 4,
+    height: 120,
+    borderRadius: raio.medio,
+    borderWidth: 2,
+    borderStyle: "dashed",
+    borderColor: cores.borda,
+    backgroundColor: cores.fundo,
+  },
+  textoSemFoto: {
+    color: cores.textoSuave,
+    fontSize: 13,
   },
   localizacaoMarcada: {
     flexDirection: "row",
@@ -291,5 +393,12 @@ const estilos = StyleSheet.create({
     color: cores.erro,
     fontWeight: "600",
     textAlign: "center",
+  },
+  rodape: {
+    padding: espaco.medio,
+    borderTopLeftRadius: raio.grande,
+    borderTopRightRadius: raio.grande,
+    backgroundColor: cores.superficie,
+    ...sombra.forte,
   },
 });
