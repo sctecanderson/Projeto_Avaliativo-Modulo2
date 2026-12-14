@@ -24,7 +24,6 @@ export default function LayoutDasAbas() {
   return (
     <Tabs
       screenOptions={{
-        headerTitle: () => <MarcaBruscando altura={34} />,
         headerStyle: { backgroundColor: cores.superficie },
         headerTintColor: cores.texto,
         headerTitleAlign: "center",
@@ -47,6 +46,8 @@ export default function LayoutDasAbas() {
         name="index"
         options={{
           title: "Mural",
+          headerTitle: () => <MarcaBruscando altura={38} />,
+          headerTitleAlign: "left",
           tabBarIcon: icone("search-outline", "search"),
         }}
       />

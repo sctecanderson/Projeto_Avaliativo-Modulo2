@@ -113,7 +113,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **54 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
+São **55 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -168,7 +168,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes` e `feature/fotos-e-logo`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo` e `feature/banner-com-fotos`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
@@ -205,5 +205,11 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 
 ## Fotos e logo (feature/fotos-e-logo)
 
-- A **logo oficial** (`assets/logo-bruscando.jpg`) fica centralizada no cabeçalho de todas as abas, na apresentação e no login. O ícone do app e a splash vêm do quadrado verde da logo.
+- O ícone do app e a splash vêm do quadrado verde da logo oficial.
 - Os **4 slides da apresentação** agora usam imagens com pessoas de Brusque (`assets/ilustracoes/foto-slide-*.jpg`), uma para cada passo: perdeu algo, veja no mapa, fale direto e ajude o bairro.
+
+## Banner com fotos e logo no Mural (feature/banner-com-fotos)
+
+- O **carrossel do topo do Mural** passou a usar as mesmas 4 fotos de Brusque da apresentação, passando sozinhas ou arrastadas. A última ("Ajude o bairro") abre a tela de publicar. Embaixo fica uma linha pequena com os números do bairro (itens abertos e itens que já voltaram pra casa).
+- A **logo oficial** (`assets/logo-bruscando.png`, fundo transparente) aparece só no cabeçalho do **Mural**, à esquerda. As outras telas usam título simples.
+- Novo ícone do app e da splash, a partir do ícone 3D oficial (`docs/logo-bruscando.png` guarda a logo completa).

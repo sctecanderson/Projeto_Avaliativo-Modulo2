@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef, useState } from "react";
 import {
   Image,
@@ -12,52 +11,32 @@ import {
   View,
 } from "react-native";
 import { cores, espaco, raio, sombra } from "../theme/tema";
-import type { CorDoDestaque, Destaque } from "../utils/destaques";
-import BotaoAcao from "./BotaoAcao";
+import { SLIDES_DE_BOAS_VINDAS } from "../utils/slidesBoasVindas";
+import ToqueAnimado from "./ToqueAnimado";
 
 type CarrosselDestaquesProps = {
-  destaques: Destaque[];
+  // Linha pequena com os números do bairro, mostrada embaixo das fotos.
+  resumo: string;
   aoPublicar: () => void;
 };
 
 const INTERVALO_MS = 5000;
 const ESPACO_ENTRE_BANNERS = espaco.pequeno + 4;
+const PROPORCAO_DA_FOTO = 941 / 1672;
+// O último banner ("Ajude o bairro") convida a publicar.
+const ID_DO_CONVITE = "ajudar";
 
-const ESTILO_DO_BANNER: Record<
-  CorDoDestaque,
-  {
-    fundo: string;
-    degrade: readonly [string, string];
-    texto: string;
-  }
-> = {
-  verde: {
-    fundo: cores.primaria,
-    degrade: [cores.primaria, cores.primariaEscura],
-    texto: cores.textoSobrePrimaria,
-  },
-  amarelo: {
-    fundo: cores.destaque,
-    degrade: [cores.destaque, "#F0C800"],
-    texto: cores.textoSobreDestaque,
-  },
-  escuro: {
-    fundo: cores.primariaEscura,
-    degrade: ["#00502A", "#00210B"],
-    texto: cores.textoSobrePrimaria,
-  },
-};
-
-// Banners que passam sozinhos a cada poucos segundos e também podem ser
-// arrastados com o dedo. Ele já fica dentro de um contêiner com margem de
+// Fotos de Brusque que passam sozinhas a cada poucos segundos e também podem
+// ser arrastadas. Ele já fica dentro de um contêiner com margem de
 // espaco.medio dos dois lados (a lista do Mural), então não repete a margem.
 export default function CarrosselDestaques({
-  destaques,
+  resumo,
   aoPublicar,
 }: CarrosselDestaquesProps) {
   const { width } = useWindowDimensions();
   const larguraDoBanner = width - espaco.medio * 2;
   const passo = larguraDoBanner + ESPACO_ENTRE_BANNERS;
+  const total = SLIDES_DE_BOAS_VINDAS.length;
 
   const rolagem = useRef<ScrollViewInstance>(null);
   const indiceAtual = useRef(0);
@@ -65,23 +44,19 @@ export default function CarrosselDestaques({
   const [indice, setIndice] = useState(0);
 
   useEffect(() => {
-    if (destaques.length < 2) {
-      return;
-    }
-
     const relogio = setInterval(() => {
       if (arrastando.current) {
         return;
       }
 
-      const proximo = (indiceAtual.current + 1) % destaques.length;
+      const proximo = (indiceAtual.current + 1) % total;
       indiceAtual.current = proximo;
       setIndice(proximo);
       rolagem.current?.scrollTo({ x: proximo * passo, animated: true });
     }, INTERVALO_MS);
 
     return () => clearInterval(relogio);
-  }, [destaques.length, passo]);
+  }, [total, passo]);
 
   function aoTerminarDeRolar(evento: NativeSyntheticEvent<NativeScrollEvent>) {
     arrastando.current = false;
@@ -104,53 +79,41 @@ export default function CarrosselDestaques({
         }}
         onMomentumScrollEnd={aoTerminarDeRolar}
       >
-        {destaques.map((destaque) => {
-          const visual = ESTILO_DO_BANNER[destaque.cor];
+        {SLIDES_DE_BOAS_VINDAS.map((slide) => {
+          const ehConvite = slide.id === ID_DO_CONVITE;
 
           return (
-            <LinearGradient
-              key={destaque.id}
-              colors={visual.degrade}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
+            <ToqueAnimado
+              key={slide.id}
+              escala={ehConvite ? 0.98 : 1}
+              disabled={!ehConvite}
+              onPress={aoPublicar}
+              accessibilityRole={ehConvite ? "button" : "image"}
+              accessibilityLabel={slide.titulo}
+              accessibilityHint={ehConvite ? "Abre a tela para publicar um item" : undefined}
               style={[estilos.banner, { width: larguraDoBanner }]}
             >
               <Image
-                source={destaque.imagem}
-                style={estilos.ilustracao}
-                resizeMode="contain"
+                source={slide.imagem}
+                style={estilos.foto}
+                resizeMode="cover"
                 accessibilityIgnoresInvertColors
               />
-              <View style={estilos.conteudo}>
-                <Text style={[estilos.titulo, { color: visual.texto }]}>
-                  {destaque.titulo}
-                </Text>
-                <Text style={[estilos.texto, { color: visual.texto }]}>
-                  {destaque.texto}
-                </Text>
-                {destaque.acao === "publicar" && (
-                  <View style={estilos.botao}>
-                    <BotaoAcao
-                      texto="+ Publicar agora"
-                      variante="destaque"
-                      onPress={aoPublicar}
-                    />
-                  </View>
-                )}
-              </View>
-            </LinearGradient>
+            </ToqueAnimado>
           );
         })}
       </ScrollView>
 
       <View style={estilos.pontos}>
-        {destaques.map((destaque, posicao) => (
+        {SLIDES_DE_BOAS_VINDAS.map((slide, posicao) => (
           <View
-            key={destaque.id}
+            key={slide.id}
             style={[estilos.ponto, posicao === indice && estilos.pontoAtivo]}
           />
         ))}
       </View>
+
+      <Text style={estilos.resumo}>{resumo}</Text>
     </View>
   );
 }
@@ -164,38 +127,14 @@ const estilos = StyleSheet.create({
     paddingBottom: 6,
   },
   banner: {
-    flexDirection: "row",
-    gap: espaco.medio,
-    padding: espaco.medio,
     borderRadius: raio.grande,
-    minHeight: 150,
-    overflow: "hidden",
+    backgroundColor: cores.superficie,
     ...sombra.suave,
   },
-  ilustracao: {
-    position: "absolute",
-    right: -10,
-    bottom: -8,
-    width: 150,
-    height: 150,
-  },
-  conteudo: {
-    flex: 1,
-    paddingRight: 118,
-    gap: 4,
-    justifyContent: "center",
-  },
-  titulo: {
-    fontSize: 17,
-    fontWeight: "800",
-  },
-  texto: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  botao: {
-    alignSelf: "flex-start",
-    marginTop: espaco.pequeno,
+  foto: {
+    width: "100%",
+    aspectRatio: 1 / PROPORCAO_DA_FOTO,
+    borderRadius: raio.grande,
   },
   pontos: {
     flexDirection: "row",
@@ -211,5 +150,11 @@ const estilos = StyleSheet.create({
   pontoAtivo: {
     width: 22,
     backgroundColor: cores.primaria,
+  },
+  resumo: {
+    color: cores.textoSuave,
+    fontSize: 12,
+    fontWeight: "600",
+    textAlign: "center",
   },
 });
