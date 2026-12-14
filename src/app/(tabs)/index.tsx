@@ -13,7 +13,9 @@ import {
 } from "react-native";
 import CartaoItem from "../../components/CartaoItem";
 import CarrosselDestaques from "../../components/CarrosselDestaques";
+import CabecalhoDaTela from "../../components/CabecalhoDaTela";
 import Chip from "../../components/Chip";
+import MarcaBruscando from "../../components/MarcaBruscando";
 import { useItens } from "../../contexts/ItensContext";
 import EsqueletoMural from "../../components/EsqueletoMural";
 import ToqueAnimado from "../../components/ToqueAnimado";
@@ -55,6 +57,11 @@ export default function Mural() {
   if (primeiraCarga) {
     return (
       <View style={estilos.tela}>
+        <View style={estilos.cabecalhoFixo}>
+          <CabecalhoDaTela>
+            <MarcaBruscando altura={40} />
+          </CabecalhoDaTela>
+        </View>
         <EsqueletoMural />
       </View>
     );
@@ -78,15 +85,6 @@ export default function Mural() {
 
   return (
     <View style={estilos.tela}>
-      {offline && (
-        <View style={estilos.avisoOffline}>
-          <Ionicons name="cloud-offline-outline" size={18} color={cores.texto} />
-          <Text style={estilos.textoDoAviso}>
-            Você está offline. Mostrando o mural salvo.
-          </Text>
-        </View>
-      )}
-
       <FlatList
         data={itensVisiveis}
         keyExtractor={(item) => item.id}
@@ -100,6 +98,17 @@ export default function Mural() {
         contentContainerStyle={estilos.lista}
         ListHeaderComponent={
           <View style={estilos.topo}>
+            <CabecalhoDaTela>
+              <MarcaBruscando altura={40} />
+            </CabecalhoDaTela>
+          {offline && (
+            <View style={estilos.avisoOffline}>
+              <Ionicons name="cloud-offline-outline" size={18} color={cores.texto} />
+              <Text style={estilos.textoDoAviso}>
+                Você está offline. Mostrando o mural salvo.
+              </Text>
+            </View>
+          )}
             <Text style={estilos.saudacao}>
               {usuario ? `Olá, ${usuario.nome.split(" ")[0]}` : "Olá, vizinho"}
               <Text style={estilos.saudacaoSuave}> · perdeu ou achou algo em Brusque?</Text>
@@ -175,7 +184,7 @@ export default function Mural() {
           accessibilityLabel="Publicar um item"
           style={estilos.fab}
         >
-          <Ionicons name="add" size={26} color={cores.textoSobreDestaque} />
+          <Ionicons name="add" size={26} color={cores.textoSobrePrimaria} />
           <Text style={estilos.textoDoFab}>Publicar</Text>
         </ToqueAnimado>
       </View>
@@ -195,6 +204,9 @@ const estilos = StyleSheet.create({
     gap: espaco.medio,
     padding: espaco.grande,
     backgroundColor: cores.fundo,
+  },
+  cabecalhoFixo: {
+    paddingHorizontal: espaco.medio,
   },
   topo: {
     gap: espaco.medio,
@@ -221,7 +233,7 @@ const estilos = StyleSheet.create({
   lista: {
     flexGrow: 1,
     padding: espaco.medio,
-    paddingTop: espaco.medio,
+    paddingTop: 0,
     paddingBottom: 120,
   },
   separador: {
@@ -249,11 +261,11 @@ const estilos = StyleSheet.create({
     paddingLeft: espaco.medio,
     paddingRight: espaco.medio + 4,
     borderRadius: raio.pilula,
-    backgroundColor: cores.destaque,
+    backgroundColor: cores.primaria,
     ...sombra.forte,
   },
   textoDoFab: {
-    color: cores.textoSobreDestaque,
+    color: cores.textoSobrePrimaria,
     fontSize: 16,
     fontWeight: "800",
   },
@@ -271,7 +283,7 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     gap: espaco.pequeno,
     padding: espaco.pequeno + 4,
-    backgroundColor: cores.destaque,
+    backgroundColor: cores.aviso,
   },
   textoDoAviso: {
     flex: 1,
