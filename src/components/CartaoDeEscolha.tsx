@@ -33,6 +33,7 @@ export default function CartaoDeEscolha({
       onPress={onPress}
       vibrar
       escala={0.96}
+      estiloExterno={grande ? estilos.metade : undefined}
       accessibilityRole="button"
       accessibilityState={{ selected: ativo }}
       accessibilityLabel={subtitulo ? `${titulo}. ${subtitulo}` : titulo}
@@ -77,8 +78,10 @@ const estilos = StyleSheet.create({
     borderRadius: raio.medio,
     borderWidth: 2,
   },
-  grande: {
+  metade: {
     flex: 1,
+  },
+  grande: {
     paddingVertical: espaco.medio,
     paddingHorizontal: espaco.pequeno,
   },

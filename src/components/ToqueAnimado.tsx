@@ -11,6 +11,8 @@ import Animated, {
 type ToqueAnimadoProps = Omit<PressableProps, "style" | "children"> & {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
+  // Estilo do contêiner de fora (ex.: flex: 1 para dividir uma linha).
+  estiloExterno?: StyleProp<ViewStyle>;
   // Quanto o elemento "afunda" ao ser tocado (1 = nada).
   escala?: number;
   vibrar?: boolean;
@@ -23,6 +25,7 @@ const MOLA = { damping: 18, stiffness: 320, mass: 0.6 };
 export default function ToqueAnimado({
   children,
   style,
+  estiloExterno,
   escala = 0.97,
   vibrar = false,
   onPressIn,
@@ -40,6 +43,7 @@ export default function ToqueAnimado({
   return (
     <Pressable
       {...resto}
+      style={estiloExterno}
       onPress={(evento) => {
         if (vibrar) {
           Haptics.selectionAsync().catch(() => undefined);
