@@ -1,17 +1,16 @@
 import { Image, StyleSheet } from "react-native";
 
-const PROPORCAO_DA_LOGO = 1000 / 294;
+const PROPORCAO_DA_LOGO = 900 / 269;
 
 type MarcaBruscandoProps = {
   altura?: number;
 };
 
-// Logo oficial do Bruscando (ícone + nome). Usada no cabeçalho, na
-// apresentação e no login.
-export default function MarcaBruscando({ altura = 40 }: MarcaBruscandoProps) {
+// Logo oficial do Bruscando (fundo transparente). Aparece só no cabeçalho do Mural.
+export default function MarcaBruscando({ altura = 36 }: MarcaBruscandoProps) {
   return (
     <Image
-      source={require("../../assets/logo-bruscando.jpg")}
+      source={require("../../assets/logo-bruscando.png")}
       accessibilityRole="header"
       accessibilityLabel="Bruscando"
       resizeMode="contain"
@@ -22,6 +21,6 @@ export default function MarcaBruscando({ altura = 40 }: MarcaBruscandoProps) {
 
 const estilos = StyleSheet.create({
   logo: {
-    backgroundColor: "#FFFFFF",
+    alignSelf: "flex-start",
   },
 });

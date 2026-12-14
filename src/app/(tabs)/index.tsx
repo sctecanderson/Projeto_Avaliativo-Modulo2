@@ -21,7 +21,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useIrParaPublicar } from "../../hooks/useIrParaPublicar";
 import { cores, espaco, raio, sombra } from "../../theme/tema";
 import type { Item } from "../../types";
-import { montarDestaques } from "../../utils/destaques";
+import { resumoDoBairro } from "../../utils/destaques";
 import { filtrarItens, FiltroTipo, ordenarItens } from "../../utils/filtros";
 
 const FILTROS: { valor: FiltroTipo; texto: string }[] = [
@@ -43,7 +43,7 @@ export default function Mural() {
     [itens, filtro, busca],
   );
 
-  const destaques = useMemo(() => montarDestaques(itens), [itens]);
+  const resumo = useMemo(() => resumoDoBairro(itens), [itens]);
 
   const abrirDetalhe = useCallback(
     (item: Item) => router.push(`/item/${item.id}`),
@@ -105,7 +105,7 @@ export default function Mural() {
               <Text style={estilos.saudacaoSuave}> · perdeu ou achou algo em Brusque?</Text>
             </Text>
             {busca === "" && (
-              <CarrosselDestaques destaques={destaques} aoPublicar={irParaPublicar} />
+              <CarrosselDestaques resumo={resumo} aoPublicar={irParaPublicar} />
             )}
             <View style={estilos.campoDeBusca}>
               <Ionicons name="search-outline" size={18} color={cores.textoSuave} />
