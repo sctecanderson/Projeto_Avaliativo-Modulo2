@@ -4,37 +4,31 @@ import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BotaoVoltar from "../../components/BotaoVoltar";
-import MapaAberto from "../../components/MapaAberto";
+import MapView, { Marker } from "react-native-maps";
 import { useItens } from "../../contexts/ItensContext";
 import { cores, espaco, raio, sombra } from "../../theme/tema";
-import { itensParaOMapa, REGIAO_DE_BRUSQUE, ZOOM_DA_CIDADE } from "../../utils/mapa";
+import { itensParaOMapa, REGIAO_DE_BRUSQUE } from "../../utils/mapa";
 
 export default function Mapa() {
   const router = useRouter();
   const margens = useSafeAreaInsets();
   const { itens } = useItens();
   const itensNoMapa = useMemo(() => itensParaOMapa(itens), [itens]);
-  const marcadores = useMemo(
-    () =>
-      itensNoMapa.map((item) => ({
-        ...item.coordenada,
-        id: item.id,
-        titulo: item.titulo,
-        local: item.local,
-        cor: item.tipo === "achado" ? cores.achado : cores.perdido,
-      })),
-    [itensNoMapa],
-  );
 
   return (
     <View style={estilos.tela}>
-      <MapaAberto
-        style={estilos.mapa}
-        centro={REGIAO_DE_BRUSQUE}
-        zoom={ZOOM_DA_CIDADE}
-        marcadores={marcadores}
-        aoAbrir={(id) => router.push(`/item/${id}`)}
-      />
+      <MapView style={estilos.mapa} initialRegion={REGIAO_DE_BRUSQUE}>
+        {itensNoMapa.map((item) => (
+          <Marker
+            key={item.id}
+            coordinate={item.coordenada}
+            title={item.titulo}
+            description={item.local}
+            pinColor={item.tipo === "achado" ? cores.achado : cores.perdido}
+            onCalloutPress={() => router.push(`/item/${item.id}`)}
+          />
+        ))}
+      </MapView>
 
       <View style={[estilos.topo, { top: margens.top + 4 }]} pointerEvents="box-none">
         <BotaoVoltar paraOMural />
