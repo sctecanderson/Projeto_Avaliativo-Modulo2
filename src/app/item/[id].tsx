@@ -11,9 +11,9 @@ import {
   Text,
   View,
 } from "react-native";
+import MapView, { Marker } from "react-native-maps";
 import BotaoAcao from "../../components/BotaoAcao";
 import Celebracao from "../../components/Celebracao";
-import MapaAberto from "../../components/MapaAberto";
 import Selo from "../../components/Selo";
 import { useAuth } from "../../contexts/AuthContext";
 import { useItens } from "../../contexts/ItensContext";
@@ -30,7 +30,7 @@ import {
   textoDoBotaoWhatsApp,
 } from "../../utils/whatsapp";
 
-const ZOOM_DO_MAPA = 16;
+const ZOOM_DO_MAPA = 0.005;
 
 async function compartilhar(item: Item) {
   try {
@@ -144,21 +144,26 @@ export default function Detalhe() {
       </View>
 
       {item.coordenada && (
-        <MapaAberto
+        <MapView
           style={estilos.mapa}
-          centro={item.coordenada}
-          zoom={ZOOM_DO_MAPA}
-          interativo={false}
-          marcadores={[
-            {
-              ...item.coordenada,
-              id: item.id,
-              titulo: item.titulo,
-              local: item.local,
-              cor: corDoTipo,
-            },
-          ]}
-        />
+          initialRegion={{
+            latitude: item.coordenada.latitude,
+            longitude: item.coordenada.longitude,
+            latitudeDelta: ZOOM_DO_MAPA,
+            longitudeDelta: ZOOM_DO_MAPA,
+          }}
+          scrollEnabled={false}
+          zoomEnabled={false}
+          rotateEnabled={false}
+          pitchEnabled={false}
+        >
+          <Marker
+            coordinate={item.coordenada}
+            title={item.titulo}
+            description={item.local}
+            pinColor={corDoTipo}
+          />
+        </MapView>
       )}
 
       <View style={estilos.acoes}>
@@ -175,12 +180,6 @@ export default function Detalhe() {
                   onPress={() => resolver(item)}
                 />
               )}
-              <BotaoAcao
-                texto="Editar anúncio"
-                icone="create-outline"
-                variante="contorno"
-                onPress={() => router.push({ pathname: "/novo", params: { id: item.id } })}
-              />
               <BotaoAcao
                 texto="Apagar anúncio"
                 icone="trash-outline"

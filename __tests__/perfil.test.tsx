@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import Avatar from "../src/components/Avatar";
+import { semFoto } from "../src/services/sessao";
 import type { Usuario } from "../src/types";
 
 const usuario: Usuario = {
@@ -7,8 +8,17 @@ const usuario: Usuario = {
   nome: "Ana Souza",
   email: "ana@bruscando.app",
   whatsapp: "47999990001",
-  foto: "https://exemplo.com/foto.jpg",
+  foto: "data:image/jpeg;base64,AAAA",
 };
+
+describe("semFoto", () => {
+  it("tira a foto grande antes de guardar a sessão", () => {
+    const guardado = semFoto(usuario);
+
+    expect(guardado.foto).toBeUndefined();
+    expect(guardado.nome).toBe("Ana Souza");
+  });
+});
 
 describe("Avatar", () => {
   it("mostra as iniciais quando não há foto", async () => {
