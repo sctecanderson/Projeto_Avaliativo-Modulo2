@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { StatusBar } from "expo-status-bar";
 import { useRef, useState } from "react";
 import {
   Animated,
@@ -49,6 +50,7 @@ export default function BoasVindas() {
 
   return (
     <View style={[estilos.tela, { paddingTop: margens.top, paddingBottom: margens.bottom }]}>
+      <StatusBar style="light" />
       <View style={estilos.topo}>
         <View style={estilos.marca}>
           <Ionicons name="location" size={22} color={cores.destaque} />
@@ -163,7 +165,7 @@ export default function BoasVindas() {
 const estilos = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.primariaEscura,
   },
   topo: {
     flexDirection: "row",

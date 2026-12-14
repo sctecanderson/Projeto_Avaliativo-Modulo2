@@ -1,7 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import type { ColorValue } from "react-native";
-import MarcaBruscando from "../../components/MarcaBruscando";
 import { cores, sombra } from "../../theme/tema";
 
 type NomeIcone = keyof typeof Ionicons.glyphMap;
@@ -20,17 +19,15 @@ function icone(normal: NomeIcone, ativo: NomeIcone) {
   };
 }
 
+// O cabeçalho de cada aba é desenhado dentro da própria tela (CabecalhoDaTela),
+// para subir junto com a rolagem em vez de ficar preso numa tarja fixa.
 export default function LayoutDasAbas() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: cores.superficie },
-        headerTintColor: cores.texto,
-        headerTitleAlign: "center",
-        headerTitleStyle: { fontWeight: "700" },
+        headerShown: false,
         tabBarActiveTintColor: cores.primaria,
         tabBarInactiveTintColor: cores.textoSuave,
-        headerShadowVisible: false,
         tabBarLabelStyle: { fontWeight: "700", fontSize: 12 },
         tabBarStyle: {
           height: 64,
@@ -44,26 +41,15 @@ export default function LayoutDasAbas() {
     >
       <Tabs.Screen
         name="index"
-        options={{
-          title: "Mural",
-          headerTitle: () => <MarcaBruscando altura={38} />,
-          headerTitleAlign: "left",
-          tabBarIcon: icone("search-outline", "search"),
-        }}
+        options={{ title: "Mural", tabBarIcon: icone("search-outline", "search") }}
       />
       <Tabs.Screen
         name="mapa"
-        options={{
-          title: "Mapa",
-          tabBarIcon: icone("map-outline", "map"),
-        }}
+        options={{ title: "Mapa", tabBarIcon: icone("map-outline", "map") }}
       />
       <Tabs.Screen
         name="perfil"
-        options={{
-          title: "Perfil",
-          tabBarIcon: icone("person-outline", "person"),
-        }}
+        options={{ title: "Perfil", tabBarIcon: icone("person-outline", "person") }}
       />
     </Tabs>
   );

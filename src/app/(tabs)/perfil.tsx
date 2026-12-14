@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 import BotaoAcao from "../../components/BotaoAcao";
 import CartaoGrande from "../../components/CartaoGrande";
+import CabecalhoDaTela from "../../components/CabecalhoDaTela";
 import LinhaDeMenu from "../../components/LinhaDeMenu";
 import { useAuth } from "../../contexts/AuthContext";
 import { useBoasVindas } from "../../contexts/BoasVindasContext";
@@ -40,6 +41,7 @@ export default function Perfil() {
   if (!usuario) {
     return (
       <View style={estilos.centro}>
+        <CabecalhoDaTela titulo="Perfil" comVoltar flutuante />
         <Ionicons name="person-circle-outline" size={80} color={cores.primaria} />
         <Text style={estilos.titulo}>Entre no Bruscando</Text>
         <Text style={estilos.textoSuave}>
@@ -80,6 +82,7 @@ export default function Perfil() {
         ItemSeparatorComponent={() => <View style={estilos.separador} />}
         ListHeaderComponent={
           <View style={estilos.cabecalho}>
+            <CabecalhoDaTela titulo="Perfil" comVoltar />
             <LinearGradient
               colors={[cores.primaria, cores.primariaEscura]}
               start={{ x: 0, y: 0 }}
@@ -140,7 +143,6 @@ export default function Perfil() {
         <BotaoAcao
           texto="Publicar outro"
           icone="add-circle-outline"
-          variante="destaque"
           onPress={irParaPublicar}
         />
       </View>
