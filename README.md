@@ -60,7 +60,7 @@ A logo (`assets/logo-bruscando.png`) aparece só no topo do Mural; o ícone do a
 | Estado global | Context API (`AuthContext` e `ItensContext`) |
 | Sessão | expo-secure-store |
 | Offline | expo-sqlite |
-| Recursos nativos | expo-camera, expo-image-picker, expo-location, react-native-maps, expo-linear-gradient, `Linking` e `Share` |
+| Recursos nativos | expo-camera, expo-image-picker, expo-location, react-native-webview (mapa com OpenStreetMap e Leaflet), expo-linear-gradient, `Linking` e `Share` |
 | Animação e vibração | Reanimated (toque com mola, entrada dos cartões, skeleton), `Animated` (apresentação, celebração) e expo-haptics |
 | Testes | Jest + React Native Testing Library (jest-expo) |
 | Build | EAS Build (APK) |
@@ -133,18 +133,14 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 ## Gerar o APK (opcional)
 
 1. Crie uma conta gratuita em [expo.dev](https://expo.dev).
-2. Confira se o IP do computador (`ipconfig`) é o mesmo do campo `env` do perfil `preview` em `eas.json` (hoje `192.168.2.56`) e troque se for outro. O arquivo `.npmrc` faz o EAS instalar as dependências com `legacy-peer-deps`, igual ao `npm install` local.
-3. Rode:
+2. Gere o APK. A URL e a chave pública do Supabase já estão no perfil `preview` do `eas.json`, e o mapa (OpenStreetMap) não precisa de chave.
 
    ```bash
-   npm install -g eas-cli
-   eas login
-   eas build -p android --profile preview
+   npx eas-cli@latest login
+   npx eas-cli@latest build -p android --profile preview
    ```
 
-4. Instale o APK no celular, ligue a API no computador (mesma rede Wi-Fi) e use o app.
-
-O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário porque o json-server não usa HTTPS. No APK o mapa exige uma chave do Google Maps; no Expo Go ele funciona sem chave.
+3. Instale o APK no celular. Ele funciona sem o computador ligado.
 
 ## Estrutura do projeto
 
