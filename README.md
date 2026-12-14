@@ -133,7 +133,7 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 ## Gerar o APK (opcional)
 
 1. Crie uma conta gratuita em [expo.dev](https://expo.dev).
-2. Troque `SEU_IP` pelo IP do computador no campo `env` do perfil `preview` em `eas.json`.
+2. Confira se o IP do computador (`ipconfig`) é o mesmo do campo `env` do perfil `preview` em `eas.json` (hoje `192.168.2.56`) e troque se for outro. O arquivo `.npmrc` faz o EAS instalar as dependências com `legacy-peer-deps`, igual ao `npm install` local.
 3. Rode:
 
    ```bash
