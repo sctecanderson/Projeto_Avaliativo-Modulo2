@@ -52,10 +52,3 @@ export const sombra = {
     elevation: 8,
   },
 } as const;
-
-export const tipografia = {
-  titulo: { fontSize: 28, fontWeight: "800", letterSpacing: -0.5 },
-  subtitulo: { fontSize: 17, fontWeight: "700", letterSpacing: -0.2 },
-  corpo: { fontSize: 15, fontWeight: "500" },
-  legenda: { fontSize: 12, fontWeight: "700", letterSpacing: 0.6 },
-} as const;

@@ -34,17 +34,20 @@ Projeto Final do Módulo 2 (Desenvolvimento Mobile com React Native), feito indi
 - **WhatsApp:** o botão **"É meu!"** (item achado) ou **"Eu achei!"** (item perdido) abre a conversa com a mensagem pronta. Também dá para **compartilhar** o anúncio.
 - **Mapa do bairro** com um alfinete por item aberto que tenha coordenada (verde = achado, vermelho = perdido). Tocar no balão abre o detalhe.
 - **Login** com sessão guardada no aparelho: ao reabrir o app a pessoa continua logada.
-- **Publicar** (só logado) com formulário validado, foto tirada pela câmera e localização do GPS, ambos opcionais.
-- **Meus anúncios** na aba Perfil.
+- **Publicar** (só logado) em cinco passos: Perdi/Achei, título e descrição (com contador), categoria em grade de cartões com ícone, local (com GPS opcional) e foto pela câmera ou galeria. O formulário é validado e, se faltar algo, um aviso perto do botão diz o que é e a tela rola até o campo.
+- **Perfil** com avatar, números (publicados, abertos, resolvidos) e **Meus anúncios** em cartões grandes com a foto de fundo.
 - **Só quem publicou** pode marcar o anúncio como resolvido ou apagá-lo.
 - **Modo offline:** sem internet, o mural mostra a última lista salva no aparelho, com um aviso.
 - **Apresentação de boas-vindas** na primeira vez que o app abre: slides em tela cheia com animação, botão "Pular" e "Começar". Dá para rever pelo Perfil, em "Rever apresentação".
-- **Banners no topo do Mural**, que passam sozinhos e podem ser arrastados: movimento do bairro (itens abertos), quantos itens já voltaram pra casa, uma dica de segurança e um convite para publicar. Os números vêm dos dados reais da API.
+- **Carrossel de fotos no topo do Mural**, acima da busca: 4 fotos de Brusque que passam sozinhas ou arrastadas (a última, "Ajude o bairro", abre a tela de publicar) e uma linha com os números reais do bairro (itens abertos e itens que já voltaram pra casa). A logo fica no topo e some ao rolar.
+- **Foto do perfil**: toque no avatar para tirar uma foto, escolher da galeria ou remover. A foto fica no servidor (json-server), não na sessão.
 - **Detalhes de experiência:** animação ao marcar como resolvido ("Voltou pra casa!") com vibração, vibração ao publicar, e um contador no Perfil de quantas pessoas você já ajudou a reencontrar o que perderam.
 
 ## Identidade visual
 
-A paleta é calma e harmônica: um verde profundo como cor da marca (`#117A4D`, vindo da logo), verde-menta bem claro nos destaques suaves, neutros frios no fundo e um vermelho suave (`#D8434B`) só para itens perdidos. Todas as cores ficam em `src/theme/tema.ts`. O ícone e o splash vêm da logo oficial.
+A paleta é calma e harmônica: um verde profundo como cor da marca (`#117A4D`, vindo da logo), verde-menta bem claro nos destaques suaves, neutros frios no fundo e um vermelho suave (`#D8434B`) só para itens perdidos. Todas as cores, sombras, espaços e raios ficam em `src/theme/tema.ts`.
+
+A logo (`assets/logo-bruscando.png`) aparece só no topo do Mural; o ícone do app e a splash vêm do quadrado verde dela. Cabeçalhos das abas sobem junto com a rolagem, e o botão de voltar é redondo, no canto esquerdo. As ilustrações do login e do Mural vazio são desenhos próprios, gerados por `docs/ilustracoes/gerar_ilustracoes.py`.
 
 ## Tecnologias
 
@@ -57,8 +60,8 @@ A paleta é calma e harmônica: um verde profundo como cor da marca (`#117A4D`, 
 | Estado global | Context API (`AuthContext` e `ItensContext`) |
 | Sessão | expo-secure-store |
 | Offline | expo-sqlite |
-| Recursos nativos | expo-camera, expo-location, react-native-maps, `Linking` e `Share` |
-| Animação e vibração | `Animated` (cartões do mural, celebração) e expo-haptics |
+| Recursos nativos | expo-camera, expo-image-picker, expo-location, react-native-maps, expo-linear-gradient, `Linking` e `Share` |
+| Animação e vibração | Reanimated (toque com mola, entrada dos cartões, skeleton), `Animated` (apresentação, celebração) e expo-haptics |
 | Testes | Jest + React Native Testing Library (jest-expo) |
 | Build | EAS Build (APK) |
 
@@ -117,7 +120,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, os textos dos banners do Mural e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado` e `EsqueletoMural`.
+São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -153,14 +156,16 @@ O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário po
 │   │   ├── item/[id].tsx     detalhe (rota dinâmica)
 │   │   ├── novo.tsx          publicar (só logado)
 │   │   └── login.tsx         login
-│   ├── components/           Chip, CartaoItem, Selo, BotaoAcao, CampoTexto, CameraFoto, Celebracao...
+│   ├── components/           CartaoItem, CartaoGrande, BotaoAcao, Chip, CampoTexto, SecaoDoFormulario, Avatar, ToqueAnimado...
 │   ├── contexts/             AuthContext e ItensContext
 │   ├── hooks/                useLocalizacao, useIrParaPublicar
 │   ├── schemas/              item.ts (Zod)
-│   ├── services/             api, itens, auth, sessao e cache (SQLite)
-│   ├── theme/                tema.ts (cores, espaços e raios)
+│   ├── services/             api, itens, auth, sessao, cache (SQLite), fotos e contato
+│   ├── theme/                tema.ts (cores, sombras, espaços e raios)
 │   ├── types/                Item e Usuario
 │   └── utils/                funções puras (filtros, WhatsApp, mapa, permissões...)
+├── assets/                   ícone, splash, logo e fotos da apresentação
+├── docs/                     prints e script das ilustrações
 ├── __tests__/                testes (Jest + React Native Testing Library)
 ├── db.json                   dados da API (json-server)
 └── eas.json                  configuração do build do APK
@@ -172,7 +177,7 @@ As telas não chamam o Axios diretamente: elas usam as funções de `services/`.
 
 - `main`: versão final.
 - `develop`: integração das funcionalidades.
-- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo`, `feature/banner-com-fotos` e `feature/ui-v2`.
+- Branches de feature, mantidas após o merge: `feature/base-e-navegacao`, `feature/mural`, `feature/detalhe-whatsapp`, `feature/mapa`, `feature/login`, `feature/publicar`, `feature/acoes-do-dono`, `feature/testes-e-docs`, `feature/identidade-visual`, `feature/experiencia-inicial`, `feature/visual-premium`, `feature/inspiracao-visual`, `feature/ilustracoes-e-acabamento`, `feature/mural-com-ilustracoes`, `feature/fotos-e-logo`, `feature/banner-com-fotos` e `feature/ui-v2`. Ajustes pequenos ficaram em branches `fix/`, `docs/` e `chore/`.
 
 Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com mensagens em português.
 
@@ -182,46 +187,3 @@ Os commits seguem o padrão `feat:`, `fix:`, `test:`, `docs:` e `chore:`, com me
 - Trocar o json-server por um back-end de verdade (Supabase ou Firebase) com upload da foto.
 - Filtro por categoria e ordenação por "mais perto de mim".
 - Modo escuro.
-
-## Acabamento visual (feature/visual-premium)
-
-- **Toque com mola**: botões, chips, cartões e o botão "Publicar" encolhem levemente ao toque (Reanimated) e dão uma vibração curta. Quem usa "reduzir movimento" no Android não vê a mola.
-- **Cartões com sombra suave** e entrada animada em cascata, em vez de bordas duras.
-- **Skeleton de carregamento**: o mural mostra cartões "fantasma" pulsando enquanto carrega.
-- **Banners em degradê** (`expo-linear-gradient`) com ícone em marca d'água.
-- **Saudação personalizada** no topo do Mural e barra de abas elevada.
-
-## Inspiração visual (feature/inspiracao-visual)
-
-- **Ícone e splash novos**, feitos a partir da logo do Bruscando (`docs/logo-bruscando.png`).
-- **Foto redonda** nos cartões do Mural (o WhatsApp só aparece depois de abrir o anúncio).
-- **Perfil reformulado**: avatar com iniciais, números (publicados, abertos, resolvidos), "Meus anúncios" em cartões grandes com a foto de fundo, menu de atalhos em linhas com ícone e botão fixo "Publicar outro".
-
-## Ilustrações com pessoas (feature/ilustracoes-e-acabamento)
-
-- Os 4 slides da apresentação, a tela de login e o mural vazio usam **ilustrações de pessoas** em estilo vetor, nas cores do app. São desenhos próprios (sem banco de imagens, sem direitos autorais de terceiros), gerados pelo script `docs/ilustracoes/gerar_ilustracoes.py` e exportados em `assets/ilustracoes/`.
-- A tela de login ganhou `KeyboardAvoidingView`, para o teclado não cobrir os campos.
-
-## Mural com ilustrações (feature/mural-com-ilustracoes)
-
-- Os banners do topo do Mural (movimento do bairro, "voltou pra casa", dica de segurança e publicar) agora têm **ilustrações de pessoas**: duas vizinhas olhando o mapa, uma pessoa abraçando o cachorro, a troca de um objeto em local seguro e alguém fotografando um item. Scripts em `docs/ilustracoes/`.
-- O carrossel ficou **acima da busca**, junto com os filtros, e rola com a lista. A saudação virou uma linha pequena e discreta.
-
-## Fotos e logo (feature/fotos-e-logo)
-
-- O ícone do app e a splash vêm do quadrado verde da logo oficial.
-- Os **4 slides da apresentação** agora usam imagens com pessoas de Brusque (`assets/ilustracoes/foto-slide-*.jpg`), uma para cada passo: perdeu algo, veja no mapa, fale direto e ajude o bairro.
-
-## Banner com fotos e logo no Mural (feature/banner-com-fotos)
-
-- O **carrossel do topo do Mural** passou a usar as mesmas 4 fotos de Brusque da apresentação, passando sozinhas ou arrastadas. A última ("Ajude o bairro") abre a tela de publicar. Embaixo fica uma linha pequena com os números do bairro (itens abertos e itens que já voltaram pra casa).
-- A **logo oficial** (`assets/logo-bruscando.png`, fundo transparente) aparece só no cabeçalho do **Mural**, à esquerda. As outras telas usam título simples.
-- Novo ícone do app e da splash, a partir do ícone 3D oficial (`docs/logo-bruscando.png` guarda a logo completa).
-
-## UI v2 (feature/ui-v2)
-
-- **Paleta nova e mais calma**: o amarelo forte saiu; a marca é um verde profundo, os destaques são verde-menta e o vermelho aparece só para o que foi perdido.
-- **Cabeçalhos que sobem com a rolagem**: no Mural, a logo (PNG sem fundo) fica no topo da lista e some ao deslizar. Mapa e Perfil também têm o título dentro da tela, sem tarja fixa. As telas de Detalhe, Publicar e Login usam um cabeçalho leve, sem tarja de cor.
-- **Botão de voltar** redondo no canto esquerdo (Mapa, Perfil, Detalhe, Publicar e Login).
-- **Foto do perfil**: toque no avatar para tirar uma foto, escolher da galeria ou remover. A foto fica no servidor (json-server), não na sessão.
-- **Publicar redesenhado**: cinco passos em cartões numerados, escolha Perdi/Achei com ícones, categorias em grade de cartões com ícone, campos com ícone, contador de caracteres, foto por câmera ou galeria e botão fixo "Publicar no mural".
