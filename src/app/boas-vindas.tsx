@@ -209,12 +209,6 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     gap: espaco.medio,
   },
-  titulo: {
-    color: cores.textoSobrePrimaria,
-    fontSize: 28,
-    fontWeight: "800",
-    textAlign: "center",
-  },
   texto: {
     color: cores.textoSobrePrimaria,
     fontSize: 16,
