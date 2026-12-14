@@ -19,6 +19,8 @@ export const cores = {
   resolvido: "#8B978F",
   erro: "#B3261E",
   aviso: "#FFF3D6",
+  cinzaClaro: "#E9EDEA",
+  cinzaClaroEscuro: "#DCE2DE",
 } as const;
 
 export const espaco = {

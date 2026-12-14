@@ -53,8 +53,8 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 3,
-    borderColor: "rgba(255,255,255,0.9)",
-    backgroundColor: "rgba(255,255,255,0.18)",
+    borderColor: cores.superficie,
+    backgroundColor: cores.primaria,
   },
   iniciais: {
     color: cores.textoSobrePrimaria,

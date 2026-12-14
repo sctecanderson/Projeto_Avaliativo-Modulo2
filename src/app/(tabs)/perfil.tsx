@@ -121,7 +121,7 @@ export default function Perfil() {
           <View style={estilos.cabecalho}>
             <CabecalhoDaTela titulo="Perfil" comVoltar />
             <LinearGradient
-              colors={[cores.primaria, cores.primariaEscura]}
+              colors={[cores.cinzaClaro, cores.cinzaClaroEscuro]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={estilos.cartaoDoUsuario}
@@ -240,7 +240,7 @@ const estilos = StyleSheet.create({
     flex: 1,
   },
   nome: {
-    color: cores.textoSobrePrimaria,
+    color: cores.texto,
     fontSize: 20,
     fontWeight: "800",
   },
@@ -287,7 +287,7 @@ const estilos = StyleSheet.create({
     textAlign: "center",
   },
   email: {
-    color: "rgba(255,255,255,0.8)",
+    color: cores.textoSuave,
   },
   cartaoDeAjuda: {
     flexDirection: "row",
