@@ -6,6 +6,7 @@ import RedirecionarBoasVindas from "../components/RedirecionarBoasVindas";
 import { AuthProvider, useAuth } from "../contexts/AuthContext";
 import { BoasVindasProvider, useBoasVindas } from "../contexts/BoasVindasContext";
 import { ItensProvider } from "../contexts/ItensContext";
+import BotaoVoltar from "../components/BotaoVoltar";
 import { cores } from "../theme/tema";
 
 function Rotas() {
@@ -18,9 +19,13 @@ function Rotas() {
       <RedirecionarBoasVindas />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: cores.primaria },
-          headerTintColor: cores.textoSobrePrimaria,
-          headerTitleStyle: { fontWeight: "700" },
+          headerStyle: { backgroundColor: cores.fundo },
+          headerShadowVisible: false,
+          headerTintColor: cores.texto,
+          headerTitleAlign: "center",
+          headerTitleStyle: { fontWeight: "800", fontSize: 17 },
+          headerBackVisible: false,
+          headerLeft: () => <BotaoVoltar />,
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -54,7 +59,7 @@ function Rotas() {
 export default function LayoutRaiz() {
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <BoasVindasProvider>
         <AuthProvider>
           <ItensProvider>

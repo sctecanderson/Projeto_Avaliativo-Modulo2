@@ -62,7 +62,14 @@
           }
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Bruscando usa suas fotos para você escolher a foto do perfil.",
+          "cameraPermission": "O Bruscando usa a câmera para tirar a foto do perfil."
+        }
+      ]
     ]
   }
 }

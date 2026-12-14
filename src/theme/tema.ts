@@ -1,22 +1,24 @@
 // Todas as cores, espaçamentos e raios do app ficam aqui.
-// Paleta tirada do brasão de Brusque: verde do escudo, amarelo da coroa,
-// vermelho da fita e prata da faixa.
+// Paleta calma: um verde profundo como cor da marca (vem da logo), neutros
+// frios para o fundo e vermelho suave só para o que foi "perdido".
 export const cores = {
-  primaria: "#006C30",
-  primariaEscura: "#004818",
-  destaque: "#FCE400",
-  textoSobreDestaque: "#00330F",
-  fundo: "#F2F6F1",
+  primaria: "#117A4D",
+  primariaEscura: "#0B4F33",
+  // Verde-menta bem claro: fundo de destaques suaves (nada de cores gritantes).
+  destaque: "#E3F3EA",
+  textoSobreDestaque: "#0B4F33",
+  fundo: "#F5F8F6",
   superficie: "#FFFFFF",
-  borda: "#D9E0D6",
-  prata: "#D8D8D8",
-  texto: "#14231A",
-  textoSuave: "#4F5D54",
+  borda: "#E2E9E4",
+  prata: "#C3CEC7",
+  texto: "#13221A",
+  textoSuave: "#5B6B62",
   textoSobrePrimaria: "#FFFFFF",
-  perdido: "#C0000C",
-  achado: "#187A38",
-  resolvido: "#7C867F",
-  erro: "#B3000B",
+  perdido: "#D8434B",
+  achado: "#117A4D",
+  resolvido: "#8B978F",
+  erro: "#B3261E",
+  aviso: "#FFF3D6",
 } as const;
 
 export const espaco = {
