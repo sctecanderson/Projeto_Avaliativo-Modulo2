@@ -18,10 +18,16 @@ import { useBoasVindas } from "../contexts/BoasVindasContext";
 import { cores, espaco, raio } from "../theme/tema";
 import { SLIDES_DE_BOAS_VINDAS } from "../utils/slidesBoasVindas";
 
+const MOLDURA = 3;
+const PROPORCAO_DA_FOTO = 941 / 1672;
+
 export default function BoasVindas() {
   const { concluir } = useBoasVindas();
   const { width } = useWindowDimensions();
   const margens = useSafeAreaInsets();
+  // A foto é 16:9. Largura e altura exatas, em pixels, para nada ser cortado.
+  const larguraDaFoto = width - espaco.grande * 2 - MOLDURA * 2;
+  const alturaDaFoto = Math.round(larguraDaFoto * PROPORCAO_DA_FOTO);
 
   const rolagem = useRef<ScrollViewInstance>(null);
   const posicaoX = useRef(new Animated.Value(0)).current;
@@ -100,8 +106,8 @@ export default function BoasVindas() {
               >
                 <Image
                   source={slide.imagem}
-                  style={estilos.ilustracao}
-                  resizeMode="cover"
+                  style={{ width: larguraDaFoto, height: alturaDaFoto }}
+                  resizeMode="contain"
                   accessibilityRole="image"
                   accessibilityLabel={slide.titulo}
                   accessibilityIgnoresInvertColors
@@ -187,17 +193,16 @@ const estilos = StyleSheet.create({
     gap: espaco.grande * 1.5,
     paddingHorizontal: espaco.grande,
   },
+  // Moldura amarela por fora da foto: a foto aparece inteira, sem cortes.
   circulo: {
     alignItems: "center",
     justifyContent: "center",
+    padding: MOLDURA,
+    borderRadius: raio.grande + MOLDURA,
+    overflow: "hidden",
+    backgroundColor: cores.destaque,
   },
-  ilustracao: {
-    width: "100%",
-    aspectRatio: 1672 / 941,
-    borderRadius: raio.grande,
-    borderWidth: 3,
-    borderColor: cores.destaque,
-  },
+
   textos: {
     alignItems: "center",
     gap: espaco.medio,
