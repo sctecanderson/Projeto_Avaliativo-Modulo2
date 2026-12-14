@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -5,6 +6,7 @@ import {
   KeyboardAvoidingView,
   ScrollView,
   StyleSheet,
+  Pressable,
   Text,
   View,
 } from "react-native";
@@ -15,6 +17,7 @@ import { ErroDeCredenciais } from "../services/auth";
 import { cores, espaco } from "../theme/tema";
 
 export default function Login() {
+  const router = useRouter();
   const { entrar } = useAuth();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -36,7 +39,7 @@ export default function Login() {
       setErro(
         falha instanceof ErroDeCredenciais
           ? falha.message
-          : "Não foi possível conectar ao servidor. Tente de novo.",
+          : "Não foi possível conectar. Confira a internet e tente de novo.",
       );
       setEnviando(false);
     }
@@ -86,6 +89,16 @@ export default function Login() {
       ) : (
         <BotaoAcao texto="Entrar" icone="log-in-outline" onPress={enviar} />
       )}
+
+      <Pressable
+        onPress={() => router.push("/cadastro")}
+        accessibilityRole="button"
+        style={estilos.linkCadastro}
+      >
+        <Text style={estilos.textoCadastro}>
+          Ainda não tem conta? <Text style={estilos.destaqueCadastro}>Criar conta</Text>
+        </Text>
+      </Pressable>
     </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -117,6 +130,17 @@ const estilos = StyleSheet.create({
   subtitulo: {
     color: cores.textoSuave,
     textAlign: "center",
+  },
+  linkCadastro: {
+    alignItems: "center",
+    padding: espaco.pequeno,
+  },
+  textoCadastro: {
+    color: cores.textoSuave,
+  },
+  destaqueCadastro: {
+    color: cores.primaria,
+    fontWeight: "800",
   },
   erro: {
     color: cores.erro,
