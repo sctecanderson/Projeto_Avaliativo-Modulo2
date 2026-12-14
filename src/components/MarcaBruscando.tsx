@@ -1,27 +1,27 @@
-import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
-import { cores } from "../theme/tema";
+import { Image, StyleSheet } from "react-native";
 
-// Marca no cabeçalho: um alfinete amarelo e o nome do app.
-export default function MarcaBruscando() {
+const PROPORCAO_DA_LOGO = 1000 / 294;
+
+type MarcaBruscandoProps = {
+  altura?: number;
+};
+
+// Logo oficial do Bruscando (ícone + nome). Usada no cabeçalho, na
+// apresentação e no login.
+export default function MarcaBruscando({ altura = 40 }: MarcaBruscandoProps) {
   return (
-    <View style={estilos.linha} accessibilityRole="header">
-      <Ionicons name="location" size={22} color={cores.destaque} />
-      <Text style={estilos.nome}>Bruscando</Text>
-    </View>
+    <Image
+      source={require("../../assets/logo-bruscando.jpg")}
+      accessibilityRole="header"
+      accessibilityLabel="Bruscando"
+      resizeMode="contain"
+      style={[estilos.logo, { height: altura, width: altura * PROPORCAO_DA_LOGO }]}
+    />
   );
 }
 
 const estilos = StyleSheet.create({
-  linha: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  nome: {
-    color: cores.textoSobrePrimaria,
-    fontSize: 20,
-    fontWeight: "800",
-    letterSpacing: 0.3,
+  logo: {
+    backgroundColor: "#FFFFFF",
   },
 });
