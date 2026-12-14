@@ -1,4 +1,3 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useRef, useState } from "react";
 import {
   Animated,
@@ -14,6 +13,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BotaoAcao from "../components/BotaoAcao";
+import MarcaBruscando from "../components/MarcaBruscando";
 import { useBoasVindas } from "../contexts/BoasVindasContext";
 import { cores, espaco, raio } from "../theme/tema";
 import { SLIDES_DE_BOAS_VINDAS } from "../utils/slidesBoasVindas";
@@ -45,11 +45,11 @@ export default function BoasVindas() {
     <View style={[estilos.tela, { paddingTop: margens.top, paddingBottom: margens.bottom }]}>
       <View style={estilos.topo}>
         <View style={estilos.marca}>
-          <Ionicons name="location" size={22} color={cores.destaque} />
-          <Text style={estilos.nomeDaMarca}>Bruscando</Text>
+          <MarcaBruscando altura={34} />
         </View>
         {!ehOUltimo && (
           <Pressable
+            style={estilos.pularArea}
             onPress={concluir}
             accessibilityRole="button"
             accessibilityLabel="Pular apresentação"
@@ -101,7 +101,9 @@ export default function BoasVindas() {
                 <Image
                   source={slide.imagem}
                   style={estilos.ilustracao}
-                  resizeMode="contain"
+                  resizeMode="cover"
+                  accessibilityRole="image"
+                  accessibilityLabel={slide.titulo}
                   accessibilityIgnoresInvertColors
                 />
               </Animated.View>
@@ -111,9 +113,6 @@ export default function BoasVindas() {
                   { opacity: opacidade, transform: [{ translateX: deslocamento }] },
                 ]}
               >
-                <Text style={estilos.titulo} accessibilityRole="header">
-                  {slide.titulo}
-                </Text>
                 <Text style={estilos.texto}>{slide.texto}</Text>
               </Animated.View>
             </View>
@@ -161,21 +160,18 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.primaria,
   },
   topo: {
-    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingHorizontal: espaco.grande,
     paddingVertical: espaco.medio,
   },
   marca: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
+    overflow: "hidden",
+    borderRadius: raio.medio,
   },
-  nomeDaMarca: {
-    color: cores.textoSobrePrimaria,
-    fontSize: 20,
-    fontWeight: "800",
+  pularArea: {
+    position: "absolute",
+    right: espaco.grande,
   },
   pular: {
     color: cores.textoSobrePrimaria,
@@ -193,8 +189,11 @@ const estilos = StyleSheet.create({
     justifyContent: "center",
   },
   ilustracao: {
-    width: 290,
-    height: 290,
+    width: "100%",
+    aspectRatio: 1672 / 941,
+    borderRadius: raio.grande,
+    borderWidth: 3,
+    borderColor: cores.destaque,
   },
   textos: {
     alignItems: "center",
