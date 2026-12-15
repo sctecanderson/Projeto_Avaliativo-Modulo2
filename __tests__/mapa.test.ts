@@ -1,5 +1,8 @@
 import type { Item } from "../src/types";
-import { itensParaOMapa } from "../src/utils/mapa";
+import {
+  deveMostrarListaNoLugarDoMapa,
+  itensParaOMapa,
+} from "../src/utils/mapa";
 
 function criarItem(dados: Partial<Item>): Item {
   return {
@@ -33,5 +36,17 @@ describe("itensParaOMapa", () => {
 
   test("lista vazia continua vazia", () => {
     expect(itensParaOMapa([])).toEqual([]);
+  });
+});
+
+describe("deveMostrarListaNoLugarDoMapa", () => {
+  test("no APK sem chave mostra a lista", () => {
+    expect(deveMostrarListaNoLugarDoMapa("android", false, false)).toBe(true);
+  });
+
+  test("no Expo Go, com chave ou no iOS mostra o mapa", () => {
+    expect(deveMostrarListaNoLugarDoMapa("android", true, false)).toBe(false);
+    expect(deveMostrarListaNoLugarDoMapa("android", false, true)).toBe(false);
+    expect(deveMostrarListaNoLugarDoMapa("ios", false, false)).toBe(false);
   });
 });

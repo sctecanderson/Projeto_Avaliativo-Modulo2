@@ -144,7 +144,7 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
 4. Instale o APK no celular, ligue a API no computador (mesma rede Wi-Fi) e use o app.
 
-O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário porque o json-server não usa HTTPS. No APK o mapa exige uma chave do Google Maps; no Expo Go ele funciona sem chave.
+O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário porque o json-server não usa HTTPS. No Expo Go o mapa funciona sem chave. No APK sem chave do Google Maps, a aba Mapa mostra uma lista dos itens com local. Para usar o mapa no APK, coloque a chave em `android.config.googleMaps.apiKey` no `app.json` e defina `EXPO_PUBLIC_MAPA_COM_CHAVE=sim` no `env` do `eas.json`.
 
 ## Estrutura do projeto
 
