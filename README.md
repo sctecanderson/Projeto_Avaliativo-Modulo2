@@ -120,7 +120,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
+São **60 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
