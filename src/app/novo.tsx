@@ -409,7 +409,7 @@ const estilos = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: raio.pilula,
-    backgroundColor: cores.veuEscuro,
+    backgroundColor: "rgba(0,0,0,0.55)",
   },
   semFoto: {
     alignItems: "center",
@@ -446,7 +446,7 @@ const estilos = StyleSheet.create({
     marginBottom: espaco.pequeno + 4,
     padding: espaco.pequeno + 4,
     borderRadius: raio.medio,
-    backgroundColor: cores.erroSuave,
+    backgroundColor: "#FDECEA",
   },
   textoDoAviso: {
     flex: 1,

@@ -21,14 +21,6 @@ export const cores = {
   aviso: "#FFF3D6",
   cinzaClaro: "#E9EDEA",
   cinzaClaroEscuro: "#DCE2DE",
-  erroSuave: "#FDECEA",
-  // Transparências usadas por cima de fotos e telas.
-  veuEscuro: "rgba(0,0,0,0.55)",
-  veuTransparente: "rgba(0,0,0,0)",
-  veuVerde: "rgba(0,20,8,0.88)",
-  fundoDaCelebracao: "rgba(0,72,24,0.94)",
-  iconeSobreFoto: "rgba(255,255,255,0.35)",
-  textoSobreFoto: "rgba(255,255,255,0.85)",
 } as const;
 
 export const espaco = {

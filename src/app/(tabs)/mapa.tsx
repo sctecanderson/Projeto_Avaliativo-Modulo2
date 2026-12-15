@@ -1,35 +1,19 @@
 import { Ionicons } from "@expo/vector-icons";
-import Constants, { ExecutionEnvironment } from "expo-constants";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
-import { Platform, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BotaoVoltar from "../../components/BotaoVoltar";
-import ListaDoMapa from "../../components/ListaDoMapa";
 import MapView, { Marker } from "react-native-maps";
 import { useItens } from "../../contexts/ItensContext";
 import { cores, espaco, raio, sombra } from "../../theme/tema";
-import {
-  deveMostrarListaNoLugarDoMapa,
-  itensParaOMapa,
-  REGIAO_DE_BRUSQUE,
-} from "../../utils/mapa";
-
-const mostrarLista = deveMostrarListaNoLugarDoMapa(
-  Platform.OS,
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient,
-  process.env.EXPO_PUBLIC_MAPA_COM_CHAVE === "sim",
-);
+import { itensParaOMapa, REGIAO_DE_BRUSQUE } from "../../utils/mapa";
 
 export default function Mapa() {
   const router = useRouter();
   const margens = useSafeAreaInsets();
   const { itens } = useItens();
   const itensNoMapa = useMemo(() => itensParaOMapa(itens), [itens]);
-
-  if (mostrarLista) {
-    return <ListaDoMapa itens={itensNoMapa} />;
-  }
 
   return (
     <View style={estilos.tela}>
