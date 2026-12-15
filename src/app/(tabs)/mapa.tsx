@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import Constants, { ExecutionEnvironment } from "expo-constants";
+import { isRunningInExpoGo } from "expo";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
@@ -17,7 +17,7 @@ import {
 
 const mostrarLista = deveMostrarListaNoLugarDoMapa(
   Platform.OS,
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient,
+  isRunningInExpoGo(),
   process.env.EXPO_PUBLIC_MAPA_COM_CHAVE === "sim",
 );
 
