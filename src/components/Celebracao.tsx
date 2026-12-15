@@ -78,7 +78,7 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: espaco.medio,
-    backgroundColor: cores.fundoDaCelebracao,
+    backgroundColor: "rgba(0, 72, 24, 0.94)",
   },
   circulo: {
     alignItems: "center",

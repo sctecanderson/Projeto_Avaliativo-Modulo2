@@ -17,13 +17,3 @@ export function itensParaOMapa(itens: Item[]): ItemNoMapa[] {
       item.status === "aberto" && item.coordenada !== null,
   );
 }
-
-// Um APK Android sem chave do Google Maps fecha ao abrir o mapa.
-// O Expo Go já traz a própria chave.
-export function deveMostrarListaNoLugarDoMapa(
-  plataforma: string,
-  noExpoGo: boolean,
-  temChave: boolean,
-): boolean {
-  return plataforma === "android" && !noExpoGo && !temChave;
-}

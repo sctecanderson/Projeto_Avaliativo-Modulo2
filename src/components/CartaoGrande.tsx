@@ -22,7 +22,7 @@ export default function CartaoGrande({ item, aoPressionar }: CartaoGrandeProps) 
   const conteudo = (
     <>
       <LinearGradient
-        colors={[cores.veuTransparente, cores.veuVerde]}
+        colors={["rgba(0,0,0,0)", "rgba(0,20,8,0.88)"]}
         style={estilos.degrade}
       />
       <View style={estilos.selos}>
@@ -57,7 +57,7 @@ export default function CartaoGrande({ item, aoPressionar }: CartaoGrandeProps) 
           <Ionicons
             name={ICONE_DA_CATEGORIA[item.categoria]}
             size={64}
-            color={cores.iconeSobreFoto}
+            color="rgba(255,255,255,0.35)"
             style={estilos.iconeGrande}
           />
           {conteudo}
@@ -113,7 +113,7 @@ const estilos = StyleSheet.create({
     letterSpacing: -0.3,
   },
   legenda: {
-    color: cores.textoSobreFoto,
+    color: "rgba(255,255,255,0.85)",
     fontSize: 13,
     fontWeight: "600",
   },
