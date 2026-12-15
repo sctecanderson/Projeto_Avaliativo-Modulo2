@@ -120,7 +120,7 @@ Pré-requisitos: Node.js 22.13 ou superior, Git, o app **Expo Go** no celular An
 npm test
 ```
 
-São **58 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
+São **60 testes** (unidade e componente) cobrindo a busca e o filtro do mural, o link do WhatsApp, as regras de validação do formulário, a montagem do novo anúncio, o login, a regra de dono do anúncio, as chamadas de PATCH e DELETE e as estatísticas do Perfil, o resumo do bairro, as iniciais e a foto do perfil e os componentes `Chip`, `BotaoAcao`, `CarrosselDestaques`, `ToqueAnimado`, `EsqueletoMural` e `MarcaBruscando`.
 
 _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
@@ -144,7 +144,7 @@ _(Adicionar aqui um print do resultado do `npm test` no terminal.)_
 
 4. Instale o APK no celular, ligue a API no computador (mesma rede Wi-Fi) e use o app.
 
-O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário porque o json-server não usa HTTPS. No APK o mapa exige uma chave do Google Maps; no Expo Go ele funciona sem chave.
+O `app.json` já libera o tráfego HTTP (`usesCleartextTraffic`), necessário porque o json-server não usa HTTPS. No Expo Go o mapa funciona sem chave. No APK sem chave do Google Maps, a aba Mapa mostra uma lista dos itens com local. Para usar o mapa no APK, coloque a chave em `android.config.googleMaps.apiKey` no `app.json` e defina `EXPO_PUBLIC_MAPA_COM_CHAVE=sim` no `env` do `eas.json`.
 
 ## Estrutura do projeto
 
