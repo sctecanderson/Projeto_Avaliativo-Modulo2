@@ -1,4 +1,9 @@
-# Bruscando
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-readme-escuro.png">
+    <img src="docs/logo-readme.png" width="520" alt="Bruscando">
+  </picture>
+</h1>
 
 **Perdeu? Bruscando, volta pra você.**
 
